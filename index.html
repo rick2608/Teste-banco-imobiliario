@@ -43,7 +43,7 @@ button{font:inherit;padding:6px 10px;border:1px solid var(--bd);background:var(-
 .tk i{width:2.4cqw;height:2.4cqw;box-shadow:inset -1px -2px 3px #0006,inset 1px 1px 2px #fff9,0 2px 3px #0007}
 #mid{background:repeating-linear-gradient(45deg,#e4f4e8 0 14px,#d6edd9 14px 28px);box-shadow:inset 0 0 20px #1f6b4344}
 .ttl{background:linear-gradient(#e53935,#b71c1c);border:3px solid #ffd54f;font-size:3.8cqw}
-.mid-head{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%}.leave-game{flex:none;margin:0;padding:5px 8px;background:#fff;color:#245137;border:1px solid #b9c9bb;border-radius:7px;font-size:max(9px,1.1cqw);font-weight:800;white-space:nowrap}.leave-game:hover{background:#f2f8f3}
+.mid-head{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%}.mid-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.leave-game,.abandon-game{flex:none;margin:0;padding:5px 8px;border-radius:7px;font-size:max(9px,1.1cqw);font-weight:800;white-space:nowrap}.leave-game{background:#fff;color:#245137;border:1px solid #b9c9bb}.leave-game:hover{background:#f2f8f3}.abandon-game{background:#9f2d2d;color:#fff;border:1px solid #7f2020}.abandon-game:hover{background:#7f2020}
 .c{font-size:max(6.5px,1.25cqw)}.c b{font-size:max(6px,1.2cqw)}.ic{font-size:max(12px,2.4cqw)}#mid{font-size:max(12px,1.9cqw)}#log{font-size:max(12px,1.6cqw);line-height:1.35}.toast{font-size:max(12px,1.8cqw)}#setup select{padding:5px}
 .buildhint{background:#fff3cd;color:#664d03;border:1px solid #ffdf7e;border-radius:6px;padding:6px;margin:3px;font-size:12px}.finbox{background:var(--sf);border:2px solid var(--bd);border-radius:8px;padding:8px;margin-top:6px}
 .finbox h3{margin:2px 0 6px;font-size:14px}.finrow{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid var(--bd);padding:3px 0;font-size:12px}.google-btn{width:100%;background:#fff;color:#333;border:1px solid #c8c8c8;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:650}.google-btn:hover{background:#f7f7f7}.google-mark{font-size:20px;font-weight:900;line-height:1;color:#4285f4;text-shadow:1px 0 #34a853,-1px 1px #fbbc05}
@@ -70,6 +70,13 @@ body{min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#214b35 0%,tr
 #setup.landing-shell{max-width:1240px;width:100%;margin:0 auto 44px;padding:0 22px;background:transparent;border:0;border-radius:0}
 .landing-shell{max-width:1240px;margin:0 auto 44px;padding:0 22px}.landing-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:186px;padding:28px 36px;border:1px solid #45624d;border-radius:24px;background:linear-gradient(110deg,#1c3c2a 0%,#1c3024 54%,#3b3020 100%);box-shadow:0 18px 55px #0004}.eyebrow,.section-kicker{font-size:10px;letter-spacing:.18em;font-weight:850;color:#e8c574}.landing-hero h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.04em}.landing-hero p{margin:0;color:#c4d3c8;font-size:14px}.hero-art{position:relative;font-size:94px;opacity:.95;filter:drop-shadow(0 12px 10px #0005);padding-right:42px}.hero-art span{position:absolute;font-size:34px;right:0;bottom:0;transform:rotate(-12deg)}
 .connection-status{margin:12px 2px;color:#b5c6b9;font-size:12px}.landing-grid{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(460px,1.35fr);gap:18px;align-items:start}.landing-left{display:flex;flex-direction:column;gap:16px}.finbox,.play-card,.dashboard-card,.lobby-card{margin:0;padding:22px;border:1px solid #34483b;border-radius:20px;background:linear-gradient(160deg,#1b2821,#151e19);box-shadow:0 12px 36px #0003}.auth-card h2,.play-card h2,.dashboard-card h2{font-size:23px;letter-spacing:-.03em;margin:7px 0 10px;color:#f4f7f3}.auth-state{font-size:12px;line-height:1.5;color:#aebfb2;margin-bottom:12px}.field-label{display:block;font-size:11px;font-weight:750;color:#bdcbbf;margin:9px 0 5px}.auth-card input,.room-entry input{width:100%;height:42px;padding:0 12px;border:1px solid #405348;border-radius:10px;background:#0f1813;color:#f5f7f4;font:inherit;outline:none}.auth-card input:focus,.room-entry input:focus{border-color:#d3ad59;box-shadow:0 0 0 3px #d3ad5922}.auth-actions{display:flex;gap:8px;margin:12px 0 9px}.auth-actions button{flex:1}.google-btn{height:43px;border-radius:10px;margin:3px 0 0;background:#fff;color:#242424;border:0;box-shadow:0 3px 12px #0002}.google-mark{font-size:19px}.text-button{display:block;margin:9px auto 0;background:transparent;border:0;color:#d9bd7b;font-size:12px}.auth-message{min-height:16px;margin-top:8px;font-size:12px}.logged-actions{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #3b5945;border-radius:12px;background:#102019}.signed-in-mark{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:#1e8a51;color:white;font-weight:900}.logged-actions div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px}.logged-actions span{font-size:11px;color:#a9b9ae}.play-card h2{margin-bottom:14px}.play-option{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:13px 0;border-top:1px solid #314237}.option-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#293b2e;font-size:19px}.option-copy{display:flex;flex-direction:column;gap:4px}.option-copy b{font-size:13px}.option-copy span{color:#9eafa3;font-size:11px;line-height:1.4}.bot-select{grid-column:2;display:flex;gap:8px;align-items:center;color:#aebdb2;font-size:11px}.bot-select select{padding:5px 8px;border:1px solid #43594b;background:#101a14;color:#eef4ee;border-radius:8px}.play-option>button{grid-column:3;grid-row:1 / span 2}.online-option{grid-template-columns:40px minmax(0,1fr) auto}.room-entry{grid-column:2 / 4;display:flex;gap:8px;margin-top:4px}.room-entry button{white-space:nowrap}.play-card button,.auth-card button,.lobby-card button,.dashboard-card button{border-radius:9px;padding:9px 13px;font-weight:700}.play-card button:not(.g),.auth-card button:not(.g){background:linear-gradient(135deg,#258a54,#176b40);border:1px solid #3aa46a}.play-card button.g,.auth-card button.g{background:#202d25;color:#e3eae5;border-color:#405449}.dashboard-card{padding:24px}.dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.dashboard-card h2{font-size:26px;margin:5px 0 4px}.dashboard-head p{margin:0;color:#a6b7ab;font-size:12px;overflow-wrap:anywhere}.icon-button{width:38px;height:38px;background:#26372c;color:#e9d08d;border:1px solid #51644f;font-size:22px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0 22px}.stat-tile{padding:13px;border:1px solid #34483b;border-radius:13px;background:linear-gradient(145deg,#202f25,#18221b)}.stat-tile span{display:block;color:#9fb0a4;font-size:10px}.stat-tile b{display:block;color:#f2d38b;font-size:24px;margin-top:4px}.dashboard-section{margin-top:19px}.section-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}.section-title h3{margin:0;font-size:14px}.live-pill{font-size:9px;font-weight:800;letter-spacing:.08em;color:#83d7a0;background:#183a29;border:1px solid #285b3b;padding:5px 8px;border-radius:30px}.history-note{font-size:10px;color:#a4b2a8}.dashboard-list{display:flex;flex-direction:column;gap:8px;max-height:440px;overflow:auto;padding-right:3px}.local-resume{margin:0 0 12px;padding:11px;border:1px solid #8b713d;border-radius:12px;background:#322b1b;color:#f1d99e;font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.local-resume button{flex:none}.empty-state{padding:17px;border:1px dashed #425849;border-radius:12px;color:#97a99c;font-size:12px;text-align:center;line-height:1.5}.history-item,.active-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #35483b;border-radius:12px;background:#111b15}.history-emblem{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:#303522;font-size:18px}.history-main{flex:1;min-width:0}.history-main b{display:block;font-size:12px}.history-main span{display:block;margin-top:4px;color:#9bac9f;font-size:10px}.history-result{text-align:right;white-space:nowrap}.history-result b{display:block;font-size:12px}.history-result span{font-size:10px;color:#9eafa4}.win-text{color:#e9c66f}.loss-text{color:#aab6ad}.active-item button{flex:none}.active-status{font-size:10px;color:#8ed7a4}.privacy-note{margin-top:21px;padding-top:14px;border-top:1px solid #34483b;color:#9cad9f;font-size:10px;line-height:1.5}
+
+.room-invite-panel{display:flex;align-items:center;gap:18px;margin:14px 0;padding:15px;border:1px solid #516b55;border-radius:15px;background:linear-gradient(135deg,#1d3325,#17231b)}
+.room-qr-frame{width:174px;height:174px;flex:none;display:grid;place-items:center;padding:8px;border-radius:12px;background:#fff;box-shadow:0 8px 22px #0004}
+#roomQrCode{width:158px;height:158px;display:grid;place-items:center}
+#roomQrCode img,#roomQrCode canvas{width:158px!important;height:158px!important;display:block}
+.room-invite-copy{min-width:0;flex:1}.room-invite-copy h3{margin:0 0 5px;font-size:15px;color:#f5e2ad}.room-invite-copy p{margin:0 0 10px;color:#bdcabe;font-size:12px;line-height:1.5}.room-link-row{display:flex;gap:7px;align-items:center}.room-link-row input{min-width:0;flex:1;height:37px;padding:0 9px;border:1px solid #526858;border-radius:8px;background:#0c1710;color:#dce8df;font-size:11px}.room-share-note{display:block;margin-top:7px;color:#8fa596;font-size:10px}
+@media(max-width:520px){.room-invite-panel{align-items:center;flex-direction:column;text-align:center}.room-invite-copy{width:100%}.room-link-row{flex-direction:column}.room-link-row input,.room-link-row button{width:100%}}
 .lobby-card{color:#ecf3ed}.lobby-card b{color:#e8c879}button{transition:transform .15s ease,filter .15s ease}button:hover{filter:brightness(1.08);transform:translateY(-1px)}
 @media(max-width:850px){.landing-grid{grid-template-columns:1fr}.landing-hero{min-height:160px}.hero-art{font-size:70px}.dashboard-card{order:2}}
 @media(max-width:520px){.brandbar{margin-top:17px}#setup.landing-shell{padding:0 12px}.landing-shell{padding:0 12px}.landing-hero{padding:23px 20px;border-radius:18px}.hero-art{font-size:52px;padding-right:15px}.hero-art span{font-size:24px}.landing-hero p{max-width:250px;font-size:12px}.finbox,.play-card,.dashboard-card{padding:17px;border-radius:16px}.play-option{grid-template-columns:34px minmax(0,1fr)}.play-option>button{grid-column:2;grid-row:auto;justify-self:start}.room-entry{grid-column:1/3}.stats-grid{gap:6px}.stat-tile{padding:10px}.stat-tile b{font-size:20px}.section-title{align-items:flex-start;flex-direction:column}}
@@ -101,6 +108,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#214b35 0%,tr
 <div class="wrap" id="game" style="display:none"><div id="board"></div><div id="side"></div></div>
 <div id="ov"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 // A configuração pública do Supabase é carregada por /api/supabase-config,
 // usando variáveis cadastradas em Vercel > Settings > Environment Variables.
@@ -123,9 +131,36 @@ const C=[['S','Restituição de imposto','Você recebeu a restituição do seu I
 const COL=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00acc1'];
 let local=0,bb=0,botTimer=null,supabaseClient=null,authSession=null,uid=null,roomId=null,roomChannel=null,dbRevision=0,saveErrorShown=0,G=null,code,isHost=0,joins=[],disp=[],anim={},seenRid=-1,rollT=0,shown={},busy=0,lm=0,ck=null,sq=Promise.resolve(),P,own,lvl,deck;
 let activeRoomsCache=[],dashboardRequest=0,autoResumeDoneFor=null;
+let pendingInviteCode=(new URLSearchParams(location.search).get('room')||'').trim().toUpperCase(),inviteJoinInProgress=false;
 const LOCAL_SAVE_KEY='banco_imobiliario_local_game_v1';
 const F='⚀⚁⚂⚃⚄⚅',A=()=>{P=G.P;own=G.own;lvl=G.lvl;deck=G.deck},me=()=>P.findIndex(x=>x.u==uid),human=()=>!G.win&&G.cur==me(),mine=()=>!G.win&&(G.cur==me()||(local&&P[G.cur].b)),moving=()=>Object.values(anim).some(Boolean);
 function authMessage(message, good=false){const el=$('#authMsg');if(el){el.textContent=message;el.style.color=good?'#159447':'#d93025'}}
+function setRoomInviteInUrl(roomCode){
+ const url=new URL(location.href);url.searchParams.set('room',String(roomCode||'').toUpperCase());history.replaceState({},'',url);pendingInviteCode=String(roomCode||'').toUpperCase();
+}
+function clearRoomInviteFromUrl(){
+ const url=new URL(location.href);url.searchParams.delete('room');history.replaceState({},'',url);pendingInviteCode='';
+}
+function roomInviteUrl(){const url=new URL(location.pathname,location.origin);url.searchParams.set('room',code);return url.toString()}
+async function copyRoomInviteLink(){
+ const link=roomInviteUrl();
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(link);authMessage('Link de convite copiado! Envie para seus amigos.',true)}else{window.prompt('Copie o link da sala:',link)}}
+ catch{window.prompt('Copie o link da sala:',link)}
+}
+function renderRoomQRCode(){
+ const target=$('#roomQrCode');if(!target||!code)return;target.innerHTML='';
+ const link=roomInviteUrl();
+ if(window.QRCode){try{new QRCode(target,{text:link,width:158,height:158,colorDark:'#102015',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});return}catch(err){console.warn('Não foi possível gerar o QR Code:',err)}}
+ target.innerHTML='<span style="color:#333;font-size:11px;text-align:center;padding:8px">QR indisponível neste momento. Use o link ao lado.</span>';
+}
+async function joinRoomFromInvite(){
+ if(!pendingInviteCode)return false;
+ if(!uid){$('#cd').value=pendingInviteCode;authMessage('Você recebeu um convite para a sala '+pendingInviteCode+'. Entre na sua conta para entrar automaticamente.',true);return false}
+ if(inviteJoinInProgress)return false;
+ if(roomId&&code===pendingInviteCode)return true;
+ inviteJoinInProgress=true;$('#cd').value=pendingInviteCode;
+ try{return await joinRoom(pendingInviteCode)}finally{inviteJoinInProgress=false}
+}
 function updateAuthUI(){
  const user=authSession?.user,logged=!!user,meta=user?.user_metadata||{};
  $('#authFields').style.display=logged?'none':'block';
@@ -157,7 +192,7 @@ function renderAccountDashboard(activeRows=[],historyRows=[],errors={}){
  else activeEl.innerHTML=activeRows.map(r=>`<div class="active-item"><div class="history-emblem">${r.status==='playing'?'🎲':'⏳'}</div><div class="history-main"><b>Sala ${esc(r.room_code)}</b><span class="active-status">${r.status==='playing'?'Partida em andamento':'Aguardando jogadores'} · Atualizada ${dateLabel(r.updated_at)}</span></div><button onclick="resumeRoom('${esc(r.room_id)}')">Continuar</button></div>`).join('');
  if(errors.history)historyEl.innerHTML='<div class="empty-state">O histórico ainda não está disponível. Execute a atualização SQL de histórico e retomada no Supabase.</div>';
  else if(!historyRows.length)historyEl.innerHTML='<div class="empty-state">Suas partidas concluídas aparecerão aqui, com vitórias, saldo final e propriedades.</div>';
- else historyEl.innerHTML=historyRows.map(h=>{const won=!!h.did_win;const assets=Array.isArray(h.property_squares)?h.property_squares.length:0;return `<div class="history-item"><div class="history-emblem">${won?'🏆':'🎲'}</div><div class="history-main"><b>Sala ${esc(h.room_code||'—')} · ${won?'Vitória':'Partida concluída'}</b><span>${dateLabel(h.finished_at)} · ${assets} ${assets===1?'propriedade':'propriedades'}${h.bankrupt?' · Faliu':''}</span></div><div class="history-result"><b class="${won?'win-text':'loss-text'}">${won?'Venceu':'Participou'}</b><span>${f(Number(h.money_at_end)||0)}</span></div></div>`}).join('');
+ else historyEl.innerHTML=historyRows.map(h=>{const won=!!h.did_win;const assets=Array.isArray(h.property_squares)?h.property_squares.length:0;const outcome=h.abandoned?'Abandonou a partida':h.bankrupt?'Faliu':won?'Vitória':'Partida concluída';return `<div class="history-item"><div class="history-emblem">${won?'🏆':h.abandoned?'🚪':'🎲'}</div><div class="history-main"><b>Sala ${esc(h.room_code||'—')} · ${outcome}</b><span>${dateLabel(h.finished_at)} · ${assets} ${assets===1?'propriedade':'propriedades'}${h.bankrupt?' · Faliu':''}</span></div><div class="history-result"><b class="${won?'win-text':'loss-text'}">${won?'Venceu':h.abandoned?'Abandonou':'Participou'}</b><span>${f(Number(h.money_at_end)||0)}</span></div></div>`}).join('');
 }
 async function loadAccountDashboard(autoResume=false){
  if(!supabaseClient||!uid){renderAccountDashboard();return}
@@ -166,7 +201,7 @@ async function loadAccountDashboard(autoResume=false){
  $('#historyList').innerHTML='<div class="empty-state">Carregando seu histórico…</div>';
  const [activeResult,historyResult]=await Promise.all([
   supabaseClient.rpc('get_my_active_rooms'),
-  supabaseClient.from('player_match_history').select('room_id,room_code,display_name,winner_name,money_at_end,did_win,bankrupt,property_squares,finished_at').eq('user_id',currentUid).order('finished_at',{ascending:false}).limit(15)
+  supabaseClient.from('player_match_history').select('room_id,room_code,display_name,winner_name,money_at_end,did_win,bankrupt,abandoned,property_squares,finished_at').eq('user_id',currentUid).order('finished_at',{ascending:false}).limit(15)
  ]);
  if(request!==dashboardRequest||uid!==currentUid)return;
  const activeRows=activeResult.data||[],historyRows=historyResult.data||[];
@@ -199,7 +234,10 @@ async function initSupabase(){
   supabaseClient.auth.onAuthStateChange((event,session)=>{authSession=session;uid=session?.user?.id||null;updateAuthUI();if(event==='SIGNED_OUT'){dashboardRequest++;activeRoomsCache=[];renderAccountDashboard()}if(event==='PASSWORD_RECOVERY'){$('#resetBox').style.display='block';authMessage('Digite sua nova senha abaixo.',true)}});
   const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;authSession=data.session;uid=authSession?.user?.id||null;updateAuthUI();
   $('#lg').textContent='✅ Banco de dados conectado. Suas partidas online são salvas automaticamente.';
-  if(uid)await loadAccountDashboard(true);else renderAccountDashboard();
+  if(pendingInviteCode)$('#cd').value=pendingInviteCode;
+  if(uid&&pendingInviteCode){await loadAccountDashboard(false);await joinRoomFromInvite()}
+  else if(uid)await loadAccountDashboard(true);
+  else {renderAccountDashboard();if(pendingInviteCode)authMessage('Você recebeu um convite para a sala '+pendingInviteCode+'. Entre com Google ou e-mail para entrar automaticamente.',true)}
  }catch(e){console.error(e);$('#lg').textContent='Erro ao conectar ao Supabase: '+(e.message||e);}
 }
 async function signUp(){
@@ -208,7 +246,7 @@ async function signUp(){
  if(!name||!email||password.length<8)return authMessage('Informe seu nome, e-mail e uma senha com pelo menos 8 caracteres.');
  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}});
  if(error)return authMessage(error.message);
- if(data.session){authSession=data.session;uid=data.session.user.id;updateAuthUI();await loadAccountDashboard(true);authMessage('Conta criada e conectada. Pode criar uma sala!',true)}
+ if(data.session){authSession=data.session;uid=data.session.user.id;updateAuthUI();if(pendingInviteCode)await joinRoomFromInvite();else await loadAccountDashboard(true);if(!pendingInviteCode)authMessage('Conta criada e conectada. Pode criar uma sala!',true)}
  else authMessage('Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre.',true);
 }
 async function signIn(){
@@ -217,11 +255,11 @@ async function signIn(){
  if(!email||!password)return authMessage('Informe e-mail e senha.');
  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
  if(error)return authMessage(error.message);
- authSession=data.session;uid=data.user.id;updateAuthUI();await loadAccountDashboard(true);authMessage('Login realizado. Você já pode criar ou entrar em uma sala.',true);
+ authSession=data.session;uid=data.user.id;updateAuthUI();if(pendingInviteCode)await joinRoomFromInvite();else await loadAccountDashboard(true);if(!pendingInviteCode)authMessage('Login realizado. Você já pode criar ou entrar em uma sala.',true);
 }
 async function signInWithGoogle(){
  if(!supabaseClient)return authMessage('Configure o Supabase primeiro.');
- const redirectTo=window.location.origin+window.location.pathname;
+ const redirectTo=window.location.origin+window.location.pathname+window.location.search;
  const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
  if(error)authMessage('Não foi possível entrar com Google: '+error.message);
 }
@@ -239,15 +277,15 @@ async function create(){
  const meta=authSession.user.user_metadata||{};const n=$('#nm').value.trim()||meta.display_name||meta.full_name||meta.name||(authSession.user.email||'Jogador').split('@')[0];
  const {data,error}=await supabaseClient.rpc('create_room',{p_display_name:n});
  if(error)return alert('Não foi possível criar a sala: '+error.message);
- const row=Array.isArray(data)?data[0]:data;code=row.room_code;isHost=1;await enter(n,row.room_id);loadAccountDashboard(false);
+ const row=Array.isArray(data)?data[0]:data;code=row.room_code;isHost=1;setRoomInviteInUrl(code);await enter(n,row.room_id);loadAccountDashboard(false);
 }
-async function joinRoom(){
- if(!requireOnlineLogin())return;
- code=$('#cd').value.trim().toUpperCase();if(!code)return alert('Digite o código da sala.');
+async function joinRoom(inviteCode=null){
+ if(!requireOnlineLogin())return false;
+ code=String(inviteCode||$('#cd').value||'').trim().toUpperCase();if(!code){alert('Digite o código da sala.');return false}
  const meta=authSession.user.user_metadata||{};const n=$('#nm').value.trim()||meta.display_name||meta.full_name||meta.name||(authSession.user.email||'Jogador').split('@')[0];
  const {data,error}=await supabaseClient.rpc('join_room',{p_room_code:code,p_display_name:n});
- if(error)return alert('Não foi possível entrar na sala: '+error.message);
- await enter(n,data);loadAccountDashboard(false);
+ if(error){alert('Não foi possível entrar na sala: '+error.message);return false}
+ const roomCode=code;await enter(n,data);if(roomId){setRoomInviteInUrl(roomCode);loadAccountDashboard(false);return true}return false;
 }
 async function enter(n,id){
  roomId=id;const {data:room,error}=await supabaseClient.from('rooms').select('*').eq('id',roomId).single();
@@ -274,7 +312,14 @@ function handleRoomUpdate(room){
  if(room.status==='playing'&&room.state&&rev>dbRevision){dbRevision=rev;G=room.state;G.rev=rev;A();$('#setup').style.display='none';$('#game').style.display='flex';render()}
 }
 function showFinished(winner){const o=$('#ov');o.style.display='flex';o.innerHTML=`<div class="card"><h2 style="background:#1f9d55">🏆 Partida encerrada!</h2><div class="big">${esc(winner)}</div><div>O banco de dados já limpou o saldo, as propriedades e as movimentações ativas desta partida. O resultado foi guardado no histórico.</div><div><button onclick="location.reload()">Voltar ao início</button></div></div>`}
-function lobby(){$('#lo').style.display='none';const l=$('#lb');l.style.display='block';l.innerHTML=`<b>Sala ${code}</b><br>Compartilhe o código com seus amigos: <b>${code}</b>.<br>${joins.map(j=>`<div>● ${esc(j.n)}${j.u==uid?' (você)':''}</div>`).join('')}${isHost?`<button onclick="startG()" ${joins.length<2?'disabled':''}>Iniciar jogo</button>`:'<i>Aguardando o anfitrião iniciar…</i>'}`}
+function lobby(){
+ $('#lo').style.display='none';const l=$('#lb');l.style.display='block';
+ l.innerHTML=`<b>Sala ${esc(code)}</b><br><span>Compartilhe o convite para seus amigos entrarem diretamente nesta sala.</span>
+ <section class="room-invite-panel"><div class="room-qr-frame"><div id="roomQrCode" aria-label="QR Code para entrar na sala"></div></div><div class="room-invite-copy"><h3>📲 Convide seus amigos</h3><p>Peça para abrirem a câmera do celular e apontarem para o QR Code. Depois de entrar ou criar uma conta, serão levados diretamente para esta sala.</p><div class="room-link-row"><input id="roomInviteLink" readonly aria-label="Link de convite" value="${esc(roomInviteUrl())}"><button onclick="copyRoomInviteLink()">📋 Copiar link</button></div><span class="room-share-note">O código da sala é <b>${esc(code)}</b>. Também é possível digitá-lo manualmente.</span></div></section>
+ <div class="lobby-members"><b>Jogadores na sala</b>${joins.map(j=>`<div>● ${esc(j.n)}${j.u==uid?' (você)':''}${j.host?' · anfitrião':''}</div>`).join('')}</div>
+ ${isHost?`<button onclick="startG()" ${joins.length<2?'disabled':''}>Iniciar jogo (${joins.length}/6)</button>`:'<i>Aguardando o anfitrião iniciar…</i>'}<button class="g" onclick="abandonMatch()">Sair da sala</button>`;
+ renderRoomQRCode();
+}
 function startLocal(){local=1;uid='me';const js=[{u:'me',n:$('#nm').value||'Você'}];for(let i=1;i<=+$('#nb').value;i++)js.push({u:'bot'+i,n:'Bot '+i,b:1});startG(js)}
 function startG(js){
  if(!local&&!isHost)return alert('Somente quem criou a sala pode iniciar a partida.');
@@ -445,11 +490,48 @@ async function leaveMatch(){
  Object.keys(anim).forEach(k=>{if(anim[k])clearInterval(anim[k]);anim[k]=0;});
  if(roomChannel&&supabaseClient){try{await supabaseClient.removeChannel(roomChannel);}catch(e){console.warn('Não foi possível fechar o canal em tempo real:',e);}roomChannel=null;}
  G=null;P=own=lvl=deck=undefined;disp=[];seenRid=-1;busy=0;lm=0;ck=null;
- roomId=null;code=null;isHost=0;joins=[];local=0;
+ roomId=null;code=null;isHost=0;joins=[];local=0;clearRoomInviteFromUrl();
  $('#ov').style.display='none';$('#game').style.display='none';$('#setup').style.display='block';$('#lo').style.display='block';$('#lb').style.display='none';$('#lb').innerHTML='';
  renderLocalResume();
  if(uid)await loadAccountDashboard(false);else renderAccountDashboard();
  authMessage(isLocal?'Você saiu da partida de teste. O progresso foi salvo neste navegador.':'Você voltou ao painel. A partida online continua salva e não foi encerrada.',true);
+}
+async function abandonMatch(){
+ const inGame=!!G,isLocal=!!local,playerIndex=inGame?me():-1;
+ if(inGame&&playerIndex<0)return alert('Não encontrei seu jogador nesta partida.');
+ if(inGame&&P[playerIndex]?.out)return alert('Você já foi eliminado desta partida. Use “Voltar ao painel” para sair da tela.');
+ if(!isLocal&&(!supabaseClient||!roomId||!uid))return alert('Não foi possível identificar sua participação nesta sala.');
+ const message=isLocal
+  ?'Abandonar esta partida de teste? O progresso salvo neste navegador será apagado e os bots não continuarão a partida.'
+  :inGame
+   ?'Abandonar esta partida definitivamente? Você será eliminado, perderá o saldo e suas propriedades voltarão ao banco. Os demais jogadores continuarão. Você não poderá entrar novamente nesta mesma partida.'
+   :'Sair desta sala? Sua participação será removida do lobby.';
+ if(!confirm(message))return;
+ if(isLocal){
+  try{localStorage.removeItem(LOCAL_SAVE_KEY)}catch{}
+  if(botTimer){clearTimeout(botTimer);botTimer=null;}bb=0;
+  Object.keys(anim).forEach(k=>{if(anim[k])clearInterval(anim[k]);anim[k]=0;});
+  G=null;P=own=lvl=deck=undefined;disp=[];seenRid=-1;busy=0;lm=0;ck=null;local=0;roomId=null;code=null;joins=[];uid=authSession?.user?.id||null;clearRoomInviteFromUrl();
+  $('#ov').style.display='none';$('#game').style.display='none';$('#setup').style.display='block';$('#lo').style.display='block';$('#lb').style.display='none';$('#lb').innerHTML='';
+  renderLocalResume();authMessage('Você abandonou a partida de teste. O progresso local foi descartado.',true);return;
+ }
+ try{
+  await sq;
+  const {data,error}=await supabaseClient.rpc('abandon_match',{p_room_id:roomId});
+  if(error)throw error;
+  if(roomChannel){await supabaseClient.removeChannel(roomChannel);roomChannel=null;}
+  if(botTimer){clearTimeout(botTimer);botTimer=null;}bb=0;
+  Object.keys(anim).forEach(k=>{if(anim[k])clearInterval(anim[k]);anim[k]=0;});
+  const result=data||{};
+  G=null;P=own=lvl=deck=undefined;disp=[];seenRid=-1;busy=0;lm=0;ck=null;roomId=null;code=null;isHost=0;joins=[];local=0;clearRoomInviteFromUrl();
+  $('#ov').style.display='none';$('#game').style.display='none';$('#setup').style.display='block';$('#lo').style.display='block';$('#lb').style.display='none';$('#lb').innerHTML='';
+  await loadAccountDashboard(false);
+  const msg=result.room_status==='finished'
+   ?`Você abandonou a partida. ${result.winner_name==='Sem vencedor'?'A partida foi encerrada sem vencedor.':(result.winner_name||'O último jogador ativo')+' venceu automaticamente.'}`
+   :result.room_status==='deleted'?'Você saiu da sala. Como não havia outros participantes, a sala foi removida.'
+   :inGame?'Você abandonou a partida. Seu saldo e suas propriedades foram retirados; os outros jogadores podem continuar.':'Você saiu do lobby e não faz mais parte desta sala.';
+  authMessage(msg,true);
+ }catch(e){console.error('Erro ao abandonar partida:',e);alert('Não foi possível abandonar a partida. Nenhuma alteração foi confirmada. Detalhe: '+(e.message||e));}
 }
 function botTick(){if(!local||!G||G.win||!P?.[G.cur]?.b||bb||moving()||busy)return;bb=1;botTimer=setTimeout(()=>{botTimer=null;bb=0;if(G&&local&&!G.win&&P?.[G.cur]?.b&&!moving())botAct()},G.card!=null?2200:1000)}
 function botAct(){const q=P[G.cur];if(G.debt)return botDebtAct();if(G.card!=null)return cardOk();if(G.ph=='crent')return rollC();if(G.ph=='roll'){if(q.jail){if(q.hc)return useHc();if(q.m>=600000)return bail();return waitJail()}return roll()}
@@ -471,7 +553,7 @@ if(['buy','act','end'].includes(G.ph))bt+=`<button class="g" onclick="endT()">${
 if(G.ph==='act'&&G.buildAvailable&&G.buildSpot===q.pos&&S[q.pos][0]=='p'&&own[q.pos]===G.cur){if(canB(q.pos))bt+=`<button onclick="bld(${q.pos})">🏗️ ${lvl[q.pos]===3?'Construir 4ª casa e virar HOTEL':'Construir casa'} (${f(HC[S[q.pos][2]]*1000)})</button>`;else bt+=`<div class="buildhint">🏗️ ${buildHint(q.pos)}</div>`}if(q.cl)bt+=`<button class="g" onclick="freeBuy()">⭐ Compra Livre (${q.cl})</button>`}
 else bt=mv?'<i>movendo…</i>':`<i>Vez de ${q.n}…</i>`;
 const sk=Date.now()-rollT<900?'shake':'',d=G.dice;
-h+=`<div id="mid"><div class="mid-head"><div class="ttl">BANCO IMOBILIÁRIO</div><button class="leave-game" onclick="leaveMatch()" title="Voltar ao painel sem encerrar a partida">↩ Voltar ao painel</button></div><div><b style="color:${q.c}">● ${q.n}</b>${q.jail?' 🚔 preso':''}</div><div id="dc" class="dc ${sk}">${d[0]?F[d[0]-1]+' '+F[d[1]-1]:'🎲 🎲'}</div><div>${bt}</div>${G.toast?`<div class="toast">${G.toast}</div>`:''}<div id="log">${G.logs.map((x,i)=>'<div style="opacity:'+(1-i*.17)+'">'+x+'</div>').join('')}</div></div>`;$('#board').innerHTML=h}
+h+=`<div id="mid"><div class="mid-head"><div class="ttl">BANCO IMOBILIÁRIO</div><div class="mid-actions"><button class="leave-game" onclick="leaveMatch()" title="Voltar ao painel sem encerrar a partida">↩ Voltar ao painel</button>${me()>=0&&!P[me()]?.out?'<button class="abandon-game" onclick="abandonMatch()" title="Abandonar e sair definitivamente desta partida">🚪 Abandonar</button>':''}</div></div><div><b style="color:${q.c}">● ${q.n}</b>${q.jail?' 🚔 preso':''}</div><div id="dc" class="dc ${sk}">${d[0]?F[d[0]-1]+' '+F[d[1]-1]:'🎲 🎲'}</div><div>${bt}</div>${G.toast?`<div class="toast">${G.toast}</div>`:''}<div id="log">${G.logs.map((x,i)=>'<div style="opacity:'+(1-i*.17)+'">'+x+'</div>').join('')}</div></div>`;$('#board').innerHTML=h}
 function drawSide(){const M=me(),w=P[M];let h='';
 if(w){
  const props=own.map((o,i)=>o==M?i:-1).filter(i=>i>=0),homes=props.filter(i=>S[i][0]=='p'),companies=props.filter(i=>S[i][0]=='c');
