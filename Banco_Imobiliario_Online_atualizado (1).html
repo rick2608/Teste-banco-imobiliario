@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Banco Imobiliário Online</title>
+<style>
+:root{--bg:#f1eee6;--fg:#1d1d1b;--sf:#fff;--bd:#bdb7a6;--ac:#1f7a4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17181a;--fg:#eee;--sf:#26282b;--bd:#4a4d52}}
+:root[data-theme=dark]{--bg:#17181a;--fg:#eee;--sf:#26282b;--bd:#4a4d52}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}h1{font-size:18px;margin:8px 12px}
+.wrap{display:flex;flex-wrap:wrap;gap:10px;padding:8px;justify-content:center;align-items:flex-start}
+#board{width:min(96vw,760px);aspect-ratio:1;display:grid;grid-template-columns:1.5fr repeat(9,1fr) 1.5fr;grid-template-rows:1.5fr repeat(9,1fr) 1.5fr;background:#bfe3c9;border:7px solid #1f6b43;border-radius:8px;box-shadow:0 6px 24px #0006;container-type:inline-size}
+.c{background:#f7f2e4;border:1px solid #6b6454;font-size:1.25cqw;line-height:1.15;display:flex;flex-direction:column;overflow:hidden;position:relative;color:#1d1d1b;text-align:center}
+.in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2px;min-height:0}
+.c.sd1{flex-direction:row-reverse}.c.sd2{flex-direction:column-reverse}.c.sd3{flex-direction:row}
+.c.sd1 .b,.c.sd3 .b{width:24%;height:100%}.c.sd0 .b,.c.sd2 .b{height:24%;width:100%}.c .b{flex:none}
+.c b{font-size:1.2cqw}.tk{display:flex;gap:1px;flex-wrap:wrap;justify-content:center}
+.tk i{width:2cqw;height:2cqw;border-radius:50%;border:1px solid #000;display:block;animation:hop .17s}.tk i.mi{box-shadow:0 0 0 2px gold}
+@keyframes hop{50%{transform:translateY(-5px) scale(1.35)}}
+@keyframes pu{0%,100%{filter:none;transform:none}50%{filter:brightness(1.3);transform:scale(1.08)}}.c.pulse{animation:pu .6s 2;z-index:2}
+@keyframes sh{0%,100%{transform:rotate(0)}20%{transform:rotate(-25deg) scale(1.2)}40%{transform:rotate(22deg)}60%{transform:rotate(-15deg) scale(1.2)}80%{transform:rotate(10deg)}}.dc.shake{animation:sh .7s}
+.dc{font-size:3.4em;line-height:1;display:inline-block}
+@keyframes fl{0%{transform:scale(1.3)}100%{transform:none}}.mny.up{color:#1f9d55;animation:fl .8s}.mny.dn{color:#d93025;animation:fl .8s}
+@keyframes flip{0%{transform:rotateY(90deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+#mid{grid-area:2/2/11/11;background:linear-gradient(#e9f6ec,#c4e6cf);color:#1d1d1b;margin:4px;border:3px solid #1f6b43;border-radius:6px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;overflow:hidden;font-size:max(11px,1.7cqw)}
+.ttl{font-weight:900;font-size:3.4cqw;letter-spacing:.08em;color:#fff;background:#d62828;padding:.6cqw 3cqw;transform:rotate(-4deg);border:3px solid #fff;box-shadow:0 3px 8px #0005;margin:1cqw 0}
+#log{flex:1;width:100%;text-align:left;overflow:auto;font-size:max(10px,1.4cqw);background:#fffc;border-radius:6px;padding:4px 8px}
+button{font:inherit;padding:6px 10px;border:1px solid var(--bd);background:var(--ac);color:#fff;border-radius:6px;cursor:pointer;margin:2px}button.g{background:var(--sf);color:var(--fg)}button:disabled{opacity:.5}
+#side{width:min(96vw,310px);display:flex;flex-direction:column;gap:6px}.pl{background:var(--sf);border:2px solid var(--bd);border-radius:8px;padding:6px}.pl.on{border-color:var(--ac)}
+.wal{border-color:#c58a00;background:linear-gradient(var(--sf),var(--sf))}.big{font-size:24px;font-weight:700}
+.ch{display:inline-block;width:11px;height:11px;margin:1px;border:1px solid #000}
+.pc{display:inline-block;width:92px;border:1px solid #6b6454;border-radius:4px;overflow:hidden;font-size:11px;margin:2px;background:#f7f2e4;color:#1d1d1b;vertical-align:top;text-align:center;animation:flip .5s}.pc i{display:block;height:8px}.pc span{display:block;padding:2px}
+#ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
+.card{background:var(--sf);color:var(--fg);border-radius:14px;max-width:360px;width:100%;overflow:hidden;text-align:center;box-shadow:0 10px 40px #000a;max-height:90vh;overflow-y:auto;animation:flip .7s}
+.card h2{margin:0;padding:14px;color:#fff;font-size:22px}.card>div{padding:12px 16px}
+#setup{max-width:360px;margin:20px auto;background:var(--sf);padding:16px;border-radius:10px;border:1px solid var(--bd)}#setup input{width:100%;padding:6px;margin:3px 0;font:inherit}
+
+#board{background:radial-gradient(circle,#dff3e2,#a9d6b5);border:10px solid #5b3a1e;box-shadow:0 0 0 3px #c9a24a,0 12px 30px #0007,inset 0 0 30px #0003;border-radius:12px}
+.c{background:linear-gradient(145deg,#fbf7ea,#efe6cf);border:1px solid #7a705a;box-shadow:inset 0 0 4px #0002}
+.c .b{box-shadow:inset 0 -2px 3px #0004,inset 0 2px 3px #fff6}.c b{background:#0001;border-radius:3px;padding:0 3px}
+.ic{display:block;font-size:2.4cqw;line-height:1}
+.c.t_k{background:linear-gradient(145deg,#ffb74d,#ef6c00);color:#fff;font-weight:700}.c.t_t{background:linear-gradient(145deg,#fff3b0,#f3d34a)}.c.t_c{background:linear-gradient(145deg,#eef2f7,#c5d1de)}
+.c.t_s{background:linear-gradient(145deg,#7be495,#1f9d55);color:#fff;font-weight:800}.c.t_j{background:linear-gradient(145deg,#ffcc80,#f57c00);color:#fff;font-weight:800}
+.c.t_f{background:linear-gradient(145deg,#b3e5fc,#4fc3f7);font-weight:800}.c.t_g{background:linear-gradient(145deg,#ef9a9a,#d32f2f);color:#fff;font-weight:800}
+.c.t_s .ic,.c.t_j .ic,.c.t_f .ic,.c.t_g .ic{font-size:4cqw}
+.tk i{width:2.4cqw;height:2.4cqw;box-shadow:inset -1px -2px 3px #0006,inset 1px 1px 2px #fff9,0 2px 3px #0007}
+#mid{background:repeating-linear-gradient(45deg,#e4f4e8 0 14px,#d6edd9 14px 28px);box-shadow:inset 0 0 20px #1f6b4344}
+.ttl{background:linear-gradient(#e53935,#b71c1c);border:3px solid #ffd54f;font-size:3.8cqw}
+.c{font-size:max(6.5px,1.25cqw)}.c b{font-size:max(6px,1.2cqw)}.ic{font-size:max(12px,2.4cqw)}#mid{font-size:max(12px,1.9cqw)}#log{font-size:max(12px,1.6cqw);line-height:1.35}.toast{font-size:max(12px,1.8cqw)}#setup select{padding:5px}
+.buildhint{background:#fff3cd;color:#664d03;border:1px solid #ffdf7e;border-radius:6px;padding:6px;margin:3px;font-size:12px}.finbox{background:var(--sf);border:2px solid var(--bd);border-radius:8px;padding:8px;margin-top:6px}
+.finbox h3{margin:2px 0 6px;font-size:14px}.finrow{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid var(--bd);padding:3px 0;font-size:12px}.google-btn{width:100%;background:#fff;color:#333;border:1px solid #c8c8c8;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:650}.google-btn:hover{background:#f7f7f7}.google-mark{font-size:20px;font-weight:900;line-height:1;color:#4285f4;text-shadow:1px 0 #34a853,-1px 1px #fbbc05}
+.gain{color:#159447;font-weight:700}.loss{color:#d93025;font-weight:700}.subprop{font-size:11px;color:var(--fg);opacity:.85}
+.toast{background:#fff8c5;border:2px solid #c58a00;border-radius:8px;padding:4px 10px;font-weight:700;animation:flip .5s}
+</style></head><body>
+<h1>🏠 Banco Imobiliário Online</h1>
+<div id="setup"><div id="lg">Conectando ao banco de dados…</div>
+<div id="authbox" class="finbox"><h3>🔐 Conta de jogador</h3><div id="authState">Entre ou crie uma conta para jogar online.</div>
+<input id="nm" placeholder="Seu nome no jogo" maxlength="14"><div id="authFields"><input id="email" type="email" placeholder="Seu e-mail" autocomplete="email"><input id="password" type="password" placeholder="Senha (mínimo 8 caracteres)" autocomplete="current-password"><button onclick="signUp()">Criar conta</button><button class="g" onclick="signIn()">Entrar com e-mail</button><button type="button" class="google-btn" onclick="signInWithGoogle()"><span class="google-mark" aria-hidden="true">G</span> Entrar com Google</button><button class="g" onclick="resetPassword()">Esqueci minha senha</button></div>
+<div id="authLogged" style="display:none"><button class="g" onclick="signOut()">Sair da conta</button></div><div id="resetBox" style="display:none"><input id="newPassword" type="password" placeholder="Nova senha (mínimo 8 caracteres)"><button onclick="saveNewPassword()">Salvar nova senha</button></div><div id="authMsg" class="subprop" aria-live="polite"></div></div>
+<div id="lo"><hr><b>🤖 Modo teste (offline)</b><br>Bots: <select id="nb"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> <button onclick="startLocal()">Jogar contra bots</button><hr><b>🌐 Online</b><br><button class="on" onclick="create()">Criar sala</button><input id="cd" placeholder="Código da sala" maxlength="6"><button class="on" onclick="joinRoom()">Entrar na sala</button></div><div id="lb" style="display:none"></div></div>
+<div class="wrap" id="game" style="display:none"><div id="board"></div><div id="side"></div></div>
+<div id="ov"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Configure estas duas constantes com os dados do seu projeto Supabase.
+const SUPABASE_URL = "COLE_AQUI_A_URL_DO_PROJETO";
+const SUPABASE_ANON_KEY = "COLE_AQUI_A_CHAVE_PUBLICA_ANON_OU_PUBLISHABLE";
+const $=s=>document.querySelector(s),f=n=>'$ '+n.toLocaleString('pt-BR'),r6=()=>1+Math.floor(Math.random()*6),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function shuf(x){for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+const HC={mar:50,az:50,ro:100,la:100,ve:150,am:150,vd:200,ab:200},GC={mar:'#8b5a2b',az:'#7fd3f7',ro:'#e86bb5',la:'#f59a23',ve:'#e53935',am:'#fdd835',vd:'#2e9e4f',ab:'#1e3a8a'};
+const p=(n,g,pr,r,m)=>['p',n,g,pr,r,m],c=(n,pr,mu)=>['c',n,0,pr,0,pr/2,mu],K=['k','SORTE OU REVÉS'];
+const a=[6,30,90,270,400,500],b=[26,130,390,900,1100,1275],cc=[18,90,250,700,875,1050],d=[14,70,200,550,750,950],e=[10,50,150,450,625,750],ff=[22,110,330,800,975,1150];
+const S=[['s','INÍCIO'],p('Leblon','mar',100,a,50),K,p('Av. Presidente Vargas','mar',60,[2,10,30,90,160,250],30),['t','Imposto de Renda',200],c('Cia. Ferroviária',200,50),p('Av. N. S. de Copacabana','mar',60,[4,20,60,180,320,450],30),K,
+p('Av. Brigadeiro Faria Lima','az',240,[20,100,300,750,925,1100],120),p('Av. Rebouças','az',220,cc,110),['j','PRISÃO'],p('Av. 9 de Julho','az',220,cc,110),c('Cia. de Navegação',150,40),p('Av. Europa','ro',200,[16,80,220,600,800,1000],100),p('Rua Augusta','ro',180,d,90),c('Cia. de Viação',200,50),p('Av. Pacaembu','ro',180,d,90),K,
+p('Interlagos','la',350,[35,175,500,1100,1300,1500],175),p('Morumbi','la',400,[50,200,600,1400,1700,2000],200),['f','PARADA LIVRE'],p('Flamengo','ve',120,[8,40,100,300,450,600],60),K,p('Botafogo','ve',100,a,50),c('Cia. de Táxi',150,40),c('Cia. de Táxi Aéreo',200,50),
+p('Av. Brasil','am',160,[12,60,180,500,700,900],80),p('Av. Paulista','am',140,e,70),p('Jardim Europa','am',140,e,70),K,['g','VÁ PARA A PRISÃO'],p('Copacabana','vd',260,ff,130),p('Av. Vieira Souto','vd',320,[28,150,450,1000,1200,1400],160),p('Av. Atlântica','vd',300,[26,130,390,900,1100,1275],150),c('Cia. de Aviação',200,50),K,
+p('Ipanema','ab',300,b,150),['t','Taxa de Luxo',75],p('Jardim Paulista','ab',280,[24,120,360,850,1025,1200],140),p('Brooklin','ab',260,ff,130)];
+// Cartas: [tipo,título,texto,efeito,valor(mil)]
+const C=[['S','Restituição de imposto','Você recebeu a restituição do seu Imposto de Renda.','r',25],['S','Achado na rua','Você encontrou uma carteira perdida e recebeu recompensa.','r',25],['S','Aniversário','Hoje é seu aniversário. Receba de cada jogador.','ra',25],['S','Seguro de vida','Seu seguro de vida venceu.','r',50],['S','Juros e dividendos','O banco pagou os rendimentos dos seus investimentos.','r',50],['S','Aposta ganha','Você venceu uma aposta. Receba de cada jogador.','ra',50],['S','Reembolso de despesas','Reembolso de viagem de negócios.','r',75],['S','Prêmio de loteria','Você tirou o primeiro lugar na loteria.','r',100],['S','Venda de ações','Suas ações valorizaram e foram vendidas.','r',100],['S','Promoção no trabalho','Você foi promovido na empresa.','r',100],['S','Herança','Você recebeu uma herança inesperada.','r',100],['S','Lucro imobiliário','Seus imóveis valorizaram no mercado.','r',150],['S','Prêmio de inovação','Sua empresa ganhou um prêmio nacional.','r',200],['S','Início (Salário)','Avance até o ponto de partida e receba honorários.','st',200],
+['R','Conta de luz','Pague a conta de energia elétrica atrasada.','p',50],['R','Conta de água','Pague a taxa de água e esgoto.','p',50],['R','Multa de trânsito','Você ultrapassou o limite de velocidade.','p',50],['R','Estacionamento proibido','Seu carro foi guinchado.','p',50],['R','Doação','Você fez uma doação para caridade.','p',50],['R','Jantar de negócios','Você pagou a conta de todos os sócios.','p',50],['R','Multa ambiental','Irregularidade em um terreno.','p',75],['R','Conserto do carro','Seu veículo quebrou na estrada.','p',100],['R','Despesas médicas','Tratamento médico ou dentário.','p',100],['R','Taxa escolar','Mensalidade ou material escolar.','p',100],['R','Prejuízo na bolsa','Suas ações caíram.','p',100],['R','Assalto','Você foi assaltado ao sair do banco.','p',150],['R','Imposto predial','Impostos municipais sobre suas propriedades.','p',200],['R','Reforma da casa','Reparos nos seus imóveis: $ 25.000 por casa e $ 100.000 por hotel.','rep',0],
+['E','Vá para a prisão','Vá direto para a prisão sem passar pelo início e sem receber $ 200.000.','jail',0],['E','Habeas Corpus','Guarde esta carta para sair da prisão sem pagar fiança.','hc',0],['E','Compra Livre','Compre qualquer propriedade sem construções de outro jogador pelo valor do tabuleiro, mesmo que ele não queira vender.','cl',0],['E','Jogue novamente','Você ganhou uma jogada extra nos dados neste turno.','again',0]];
+const COL=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00acc1'];
+let local=0,bb=0,supabaseClient=null,authSession=null,uid=null,roomId=null,roomChannel=null,dbRevision=0,saveErrorShown=0,G=null,code,isHost=0,joins=[],disp=[],anim={},seenRid=-1,rollT=0,shown={},busy=0,lm=0,ck=null,sq=Promise.resolve(),P,own,lvl,deck;
+const F='⚀⚁⚂⚃⚄⚅',A=()=>{P=G.P;own=G.own;lvl=G.lvl;deck=G.deck},me=()=>P.findIndex(x=>x.u==uid),human=()=>!G.win&&G.cur==me(),mine=()=>!G.win&&(G.cur==me()||(local&&P[G.cur].b)),moving=()=>Object.values(anim).some(Boolean);
+function authMessage(message, good=false){const el=$('#authMsg');if(el){el.textContent=message;el.style.color=good?'#159447':'#d93025'}}
+function updateAuthUI(){
+ const user=authSession?.user,logged=!!user,meta=user?.user_metadata||{};
+ $('#authFields').style.display=logged?'none':'block';
+ $('#authLogged').style.display=logged?'block':'none';
+ $('#authState').textContent=logged?`✅ Conectado como ${user.email||meta.full_name||meta.name||'jogador'}`:'Entre ou crie uma conta para jogar online.';
+ if(logged){uid=user.id;if(!$('#nm').value.trim())$('#nm').value=meta.display_name||meta.full_name||meta.name||(user.email||'').split('@')[0];}
+}
+async function initSupabase(){
+ if(!window.supabase?.createClient){$('#lg').textContent='Não foi possível carregar a biblioteca do Supabase. Verifique sua internet.';document.querySelectorAll('.on').forEach(b=>b.disabled=true);return}
+ if(SUPABASE_URL.includes('COLE_AQUI')||SUPABASE_ANON_KEY.includes('COLE_AQUI')){$('#lg').textContent='⚙️ Falta configurar a URL e a chave pública do Supabase no início do arquivo.';return}
+ try{
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  supabaseClient.auth.onAuthStateChange((event,session)=>{authSession=session;uid=session?.user?.id||null;updateAuthUI();if(event==='PASSWORD_RECOVERY'){$('#resetBox').style.display='block';authMessage('Digite sua nova senha abaixo.',true)}});
+  const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;authSession=data.session;uid=authSession?.user?.id||null;updateAuthUI();
+  $('#lg').textContent='✅ Banco de dados conectado. Entre na sua conta para jogar online.';
+ }catch(e){console.error(e);$('#lg').textContent='Erro ao conectar ao Supabase: '+(e.message||e);}
+}
+async function signUp(){
+ if(!supabaseClient)return alert('Configure o Supabase primeiro.');
+ const name=$('#nm').value.trim(),email=$('#email').value.trim(),password=$('#password').value;
+ if(!name||!email||password.length<8)return authMessage('Informe seu nome, e-mail e uma senha com pelo menos 8 caracteres.');
+ const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}});
+ if(error)return authMessage(error.message);
+ if(data.session){authSession=data.session;uid=data.session.user.id;updateAuthUI();authMessage('Conta criada e conectada. Pode criar uma sala!',true)}
+ else authMessage('Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre.',true);
+}
+async function signIn(){
+ if(!supabaseClient)return alert('Configure o Supabase primeiro.');
+ const email=$('#email').value.trim(),password=$('#password').value;
+ if(!email||!password)return authMessage('Informe e-mail e senha.');
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error)return authMessage(error.message);
+ authSession=data.session;uid=data.user.id;updateAuthUI();authMessage('Login realizado. Você já pode criar ou entrar em uma sala.',true);
+}
+async function signInWithGoogle(){
+ if(!supabaseClient)return authMessage('Configure o Supabase primeiro.');
+ const redirectTo=window.location.origin+window.location.pathname;
+ const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
+ if(error)authMessage('Não foi possível entrar com Google: '+error.message);
+}
+async function saveNewPassword(){const password=$('#newPassword').value;if(password.length<8)return authMessage('A nova senha precisa ter pelo menos 8 caracteres.');const {error}=await supabaseClient.auth.updateUser({password});if(error)return authMessage(error.message);$('#resetBox').style.display='none';$('#newPassword').value='';authMessage('Senha alterada com sucesso.',true)}
+async function signOut(){if(!supabaseClient)return;const {error}=await supabaseClient.auth.signOut();if(error)return authMessage(error.message);authSession=null;uid=null;updateAuthUI();$('#resetBox').style.display='none';authMessage('Você saiu da conta.',true)}
+async function resetPassword(){
+ if(!supabaseClient)return alert('Configure o Supabase primeiro.');
+ const email=$('#email').value.trim();if(!email)return authMessage('Digite seu e-mail para receber o link de recuperação.');
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ authMessage(error?error.message:'Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.',!error);
+}
+function requireOnlineLogin(){if(!supabaseClient){alert('O banco de dados ainda não foi configurado. Siga o arquivo LEIA-ME.');return false}if(!uid){alert('Entre na sua conta antes de jogar online.');return false}return true}
+async function create(){
+ if(!requireOnlineLogin())return;
+ const meta=authSession.user.user_metadata||{};const n=$('#nm').value.trim()||meta.display_name||meta.full_name||meta.name||(authSession.user.email||'Jogador').split('@')[0];
+ const {data,error}=await supabaseClient.rpc('create_room',{p_display_name:n});
+ if(error)return alert('Não foi possível criar a sala: '+error.message);
+ const row=Array.isArray(data)?data[0]:data;code=row.room_code;isHost=1;await enter(n,row.room_id);
+}
+async function joinRoom(){
+ if(!requireOnlineLogin())return;
+ code=$('#cd').value.trim().toUpperCase();if(!code)return alert('Digite o código da sala.');
+ const meta=authSession.user.user_metadata||{};const n=$('#nm').value.trim()||meta.display_name||meta.full_name||meta.name||(authSession.user.email||'Jogador').split('@')[0];
+ const {data,error}=await supabaseClient.rpc('join_room',{p_room_code:code,p_display_name:n});
+ if(error)return alert('Não foi possível entrar na sala: '+error.message);
+ await enter(n,data);
+}
+async function enter(n,id){
+ roomId=id;const {data:room,error}=await supabaseClient.from('rooms').select('*').eq('id',roomId).single();
+ if(error)return alert('Não foi possível abrir a sala: '+error.message);
+ code=room.room_code;isHost=room.host_id===uid;dbRevision=Number(room.revision)||0;
+ await refreshLobby();
+ if(room.status==='playing'&&room.state){G=room.state;G.rev=dbRevision;A();$('#setup').style.display='none';$('#game').style.display='flex';render()}
+ if(room.status==='finished'){showFinished(room.winner_name||'Partida encerrada');return}
+ if(roomChannel)await supabaseClient.removeChannel(roomChannel);
+ roomChannel=supabaseClient.channel('room-'+roomId)
+  .on('postgres_changes',{event:'UPDATE',schema:'public',table:'rooms',filter:'id=eq.'+roomId},payload=>handleRoomUpdate(payload.new))
+  .on('postgres_changes',{event:'*',schema:'public',table:'room_members',filter:'room_id=eq.'+roomId},()=>refreshLobby())
+  .subscribe(status=>{if(status==='CHANNEL_ERROR')console.error('Erro no canal Realtime da sala')});
+ if(room.status==='lobby')lobby();
+}
+async function refreshLobby(){
+ if(!roomId)return;const {data,error}=await supabaseClient.from('room_members').select('user_id,display_name,seat,is_host,joined_at').eq('room_id',roomId).order('seat');
+ if(error){console.error(error);return}joins=(data||[]).map(j=>({u:j.user_id,n:j.display_name,t:j.joined_at,host:j.is_host}));isHost=joins.some(j=>j.u===uid&&j.host);if(!G)lobby();
+}
+function handleRoomUpdate(room){
+ if(!room)return;
+ if(room.status==='finished'){showFinished(room.winner_name||'Partida encerrada');return}
+ const rev=Number(room.revision)||0;
+ if(room.status==='playing'&&room.state&&rev>dbRevision){dbRevision=rev;G=room.state;G.rev=rev;A();$('#setup').style.display='none';$('#game').style.display='flex';render()}
+}
+function showFinished(winner){const o=$('#ov');o.style.display='flex';o.innerHTML=`<div class="card"><h2 style="background:#1f9d55">🏆 Partida encerrada!</h2><div class="big">${esc(winner)}</div><div>O banco de dados já limpou o saldo, as propriedades e as movimentações ativas desta partida. O resultado foi guardado no histórico.</div><div><button onclick="location.reload()">Voltar ao início</button></div></div>`}
+function lobby(){$('#lo').style.display='none';const l=$('#lb');l.style.display='block';l.innerHTML=`<b>Sala ${code}</b><br>Compartilhe o código com seus amigos: <b>${code}</b>.<br>${joins.map(j=>`<div>● ${esc(j.n)}${j.u==uid?' (você)':''}</div>`).join('')}${isHost?`<button onclick="startG()" ${joins.length<2?'disabled':''}>Iniciar jogo</button>`:'<i>Aguardando o anfitrião iniciar…</i>'}`}
+function startLocal(){local=1;uid='me';const js=[{u:'me',n:$('#nm').value||'Você'}];for(let i=1;i<=+$('#nb').value;i++)js.push({u:'bot'+i,n:'Bot '+i,b:1});startG(js)}
+function startG(js){
+ if(!local&&!isHost)return alert('Somente quem criou a sala pode iniciar a partida.');
+ js=js||joins.slice(0,6);if(js.length<2)return alert('É preciso ter pelo menos 2 jogadores.');
+ G={status:'play',rev:0,rid:0,P:js.map((j,i)=>({u:j.u,n:esc(j.n),b:j.b||0,c:COL[i],pos:0,m:2558000,jail:0,sk:0,hc:0,cl:0,out:0})),own:Array(40).fill(-1),lvl:Array(40).fill(0),cur:0,ph:'roll',dice:[0,0],ex:0,card:null,win:'',toast:'',deck:shuf(C.map((_,i)=>i)),ledger:[],moneyBase:js.map(()=>2558000),debt:null,buildAvailable:false,buildSpot:-1,logs:['Jogo iniciado! Cada um começa com '+f(2558000)+'.']};A();commit();$('#setup').style.display='none';$('#game').style.display='flex'
+}
+function log(t){G.logs.unshift(t);G.logs.length=Math.min(G.logs.length,5)}
+function save(){
+ G.rev=(G.rev||0)+1;if(local)return;
+ if(!supabaseClient||!roomId)return;
+ const snapshot=JSON.parse(JSON.stringify(G));
+ sq=sq.then(async()=>{
+  const {data,error}=await supabaseClient.rpc('save_game_snapshot',{p_room_id:roomId,p_state:snapshot,p_expected_revision:dbRevision});
+  if(error)throw error;dbRevision=Math.max(dbRevision,Number(data)||dbRevision+1);saveErrorShown=0;
+ }).catch(async e=>{
+  console.error('Falha ao salvar partida:',e);
+  if(!saveErrorShown){saveErrorShown=1;alert('Não foi possível salvar esta jogada no banco de dados. Verifique a conexão e atualize a página somente depois de confirmar se a partida foi sincronizada. Detalhe: '+(e.message||e));}
+ });
+}
+function commit(){if(G&&G.P){G.ledger=G.ledger||[];G.moneyBase=G.moneyBase||G.P.map(x=>x.m);G.P.forEach((x,i)=>{const d=x.m-(G.moneyBase[i]??x.m);if(d){G.ledger.unshift({player:x.n,playerKey:x.u,amount:d,desc:d>0?'Recebeu dinheiro':'Pagou dinheiro'});G.ledger.length=Math.min(G.ledger.length,40)}G.moneyBase[i]=x.m})}save();render()}
+function liq(q,amt){const k=P.indexOf(q);for(let i=0;i<40&&q.m<amt;i++)if(own[i]==k)while(lvl[i]>0&&q.m<amt){lvl[i]--;q.m+=HC[S[i][2]]*500}
+for(let i=0;i<40&&q.m<amt;i++)if(own[i]==k){own[i]=-1;q.m+=S[i][5]*1000;log(q.n+' vendeu '+S[i][1]+' ao banco para pagar dívidas.')}}
+function pay(q,amt,to){if(q.m<amt)liq(q,amt);if(q.m>=amt){q.m-=amt;if(to)to.m+=amt}else{if(to)to.m+=q.m;q.m=0;q.out=1;own.forEach((o,i)=>{if(o==P.indexOf(q)){own[i]=-1;lvl[i]=0}});log('💥 '+q.n+' faliu!');G.ph='end'}}
+function rentPay(q,amt,to,reason){
+ if(q.m>=amt){q.m-=amt;to.m+=amt;log(`💸 ${q.n} pagou ${f(amt)} de aluguel para ${to.n} (${reason})`);return true}
+ G.debt={debtor:P.indexOf(q),creditor:P.indexOf(to),amount:amt,reason};G.ph='debt';
+ log(`⚠️ ${q.n} não tem dinheiro suficiente para pagar ${f(amt)} de aluguel`);return false
+}
+function debtSell(i){
+ const d=G.debt;if(!d)return;const q=P[d.debtor];if(own[i]!==d.debtor)return;
+ let value=S[i][5]*1000;
+ if(S[i][0]=='p'&&lvl[i]){value+=lvl[i]*HC[S[i][2]]*500;lvl[i]=0}
+ own[i]=-1;q.m+=value;log(`🏦 ${q.n} vendeu ${S[i][1]} ao banco por ${f(value)}. A propriedade ficou sem dono.`);
+ debtCheck()
+}
+function debtTrade(i){
+ const d=G.debt;if(!d)return;const q=P[d.debtor],to=P[d.creditor];if(own[i]!==d.debtor)return;
+ own[i]=d.creditor;log(`🤝 ${q.n} entregou ${S[i][1]} para ${to.n} como acordo pelo aluguel. A propriedade foi transferida.`);
+ G.debt=null;G.ph='end';endT()
+}
+function debtCheck(){
+ const d=G.debt;if(!d)return;const q=P[d.debtor],to=P[d.creditor];
+ if(q.m>=d.amount){q.m-=d.amount;to.m+=d.amount;log(`✅ ${q.n} pagou ${f(d.amount)} de aluguel para ${to.n}`);G.debt=null;G.ph='end';endT();return}
+ const assets=own.some((o,i)=>o===d.debtor);
+ if(!assets){if(q.m>0)to.m+=q.m;q.m=0;q.out=1;own.forEach((o,i)=>{if(o===d.debtor){own[i]=-1;lvl[i]=0}});G.debt=null;G.ph='end';log(`💥 ${q.n} faliu. Suas propriedades ficaram sem dono e podem ser compradas.`);endT();return}
+ commit()
+}
+function spin(fn){busy=1;let n=0;const iv=setInterval(()=>{const e=$('#dc');if(e)e.textContent=F[r6()-1]+' '+F[r6()-1];if(++n>8){clearInterval(iv);busy=0;fn()}},80)}
+function roll(){if(!mine()||G.ph!='roll'||busy||P[G.cur].jail)return;spin(doRoll)}
+function doRoll(){const q=P[G.cur];G.dice=[r6(),r6()];G.rid++;G.toast='';G.ex=0;log(`🎲 ${q.n} tirou ${G.dice[0]} e ${G.dice[1]}`);if(!q.out)move(G.dice[0]+G.dice[1]);if(G.ph=='end'&&!G.debt)endT();else commit()}
+function rollC(){if(!mine()||G.ph!='crent'||busy)return;spin(doC)}
+function doC(){const q=P[G.cur],s=S[q.pos],o=P[own[q.pos]];G.dice=[r6(),r6()];G.rid++;const t=G.dice[0]+G.dice[1],rent=t*s[6]*1000;rentPay(q,rent,o,s[1]);G.toast=`💸 ${q.n} rolou ${t} × ${f(s[6]*1000)} = ${f(rent)} para ${o.n}`;if(G.ph!='debt'&&G.ph!='end'){G.ph='end';endT()}else commit()}
+function move(t){const q=P[G.cur],n=q.pos+t;if(n>=40){q.m+=200000;log('💰 '+q.n+' passou pelo início e recebeu '+f(200000))}q.pos=n%40;land(q)}
+function land(q){const i=q.pos,s=S[i];log(q.n+' parou em '+s[1]);G.ph='act';G.buildAvailable=(s[0]=='p'&&own[i]===G.cur);G.buildSpot=G.buildAvailable?i:-1;
+if(s[0]=='p'||s[0]=='c'){if(own[i]<0)G.ph='buy';else if(own[i]!=G.cur&&s[0]=='c')G.ph='crent';else if(own[i]!=G.cur){const o=P[own[i]],rent=s[4][lvl[i]===4?5:lvl[i]]*1000;rentPay(q,rent,o,s[1]);G.toast=`💸 ${q.n} deve ${f(rent)} de aluguel a ${o.n}`;if(G.ph!='debt')G.ph='end'}}
+else if(s[0]=='t'){pay(q,s[2]*1000);log(q.n+' pagou '+f(s[2]*1000));G.toast='💸 '+q.n+' pagou '+f(s[2]*1000)+' de imposto';G.ph='end'}else if(s[0]=='g')jail(q);else if(s[0]=='f'){q.sk=1;log('🅿️ '+q.n+' fica 1 rodada sem jogar');G.toast='🅿️ '+q.n+' parou na Parada Livre e fica 1 rodada sem jogar'}else if(s[0]=='k'){G.card=deck.shift();G.ph='card'}if(q.out)G.ph='end'}
+function jail(q){q.pos=10;q.jail=2;G.ex=0;G.ph='end';log('🚔 '+q.n+' foi para a prisão!')}
+function cardOk(){if(!mine()||G.card==null)return;const ci=G.card,q=P[G.cur],cd=C[ci],v=cd[4]*1000;G.card=null;let keep=0;log(`${q.n} tirou ${cd[0]=='S'?'SORTE':cd[0]=='R'?'REVÉS':'carta especial'}: ${cd[1]}`);G.ph='act';
+switch(cd[3]){case'r':q.m+=v;break;case'p':pay(q,v);break;case'ra':P.forEach(o=>{if(o!=q&&!o.out)pay(o,v,q)});break;case'st':q.pos=0;q.m+=v;break;
+case'rep':{let n=0;own.forEach((o,i)=>{if(o==G.cur&&S[i][0]=='p')n+=lvl[i]==4?100000:lvl[i]*25000});pay(q,n);log('Reforma: '+f(n));break}
+case'jail':jail(q);break;case'hc':q.hc++;keep=1;break;case'cl':q.cl++;keep=1;break;case'again':if(!G.xu)G.ex=1;break}
+if(!keep)deck.push(ci);if(q.out)G.ph='end';if(G.ph=='act'&&!G.ex)G.ph='end';if(G.ph=='end')endT();else commit()}
+function buy(){if(!mine())return;const q=P[G.cur],i=q.pos,pr=S[i][3]*1000;if(q.m>=pr){q.m-=pr;own[i]=G.cur;log(`🏷️ ${q.n} comprou ${S[i][1]} por ${f(pr)}`)}G.ph='act';endT()}
+function endT(){if(!mine())return;const q=P[G.cur];G.buildAvailable=false;G.buildSpot=-1;if(G.ex&&!q.jail&&!q.out){G.ex=0;G.xu=1;G.ph='roll';log(q.n+' joga novamente!');return commit()}G.ex=0;const al=P.filter(x=>!x.out);
+if(al.length==1){G.win=al[0].n;return commit()}G.xu=0;let sk=0;do{G.cur=(G.cur+1)%P.length;sk=0;const x=P[G.cur];if(!x.out&&x.sk>0){x.sk--;log('⏸️ '+x.n+' ficou 1 rodada sem jogar');sk=1}}while(P[G.cur].out||sk);G.ph='roll';commit()}
+function bail(){if(!mine())return;const q=P[G.cur];if(q.m<100000)return;pay(q,100000);q.jail=0;log('🔓 '+q.n+' pagou '+f(100000)+' e está livre (joga na próxima rodada)');G.toast='🔓 '+q.n+' pagou a fiança e joga na próxima rodada';G.ph='end';endT()}
+function waitJail(){if(!mine())return;const q=P[G.cur];q.jail--;log('⏳ '+q.n+' continua preso'+(q.jail?'':' (joga na próxima rodada)'));G.ph='end';endT()}
+function useHc(){const q=P[G.cur];q.hc--;q.jail=0;deck.push(C.findIndex(x=>x[3]=='hc'));log(q.n+' usou Habeas Corpus!');commit()}
+function canB(i){const s=S[i];if(!G.buildAvailable||G.buildSpot!==i||G.ph!=='act'||P[G.cur].pos!==i||s[0]!='p'||own[i]!==G.cur)return 0;return lvl[i]<4&&P[G.cur].m>=HC[s[2]]*1000}
+function buildHint(i){const s=S[i];if(s[0]!='p'||own[i]!==G.cur)return '';if(lvl[i]>=4)return 'Esta residência já tem um HOTEL, que substituiu as 4 casas.';if(P[G.cur].m<HC[s[2]]*1000)return 'Saldo insuficiente para construir.';return lvl[i]===3?'Você tem 3 casas: construir a 4ª transforma automaticamente esta residência em um HOTEL.':'Você pode construir uma casa nesta residência.'}
+function bld(i){if(!mine()||!canB(i))return;const q=P[G.cur],was=lvl[i];q.m-=HC[S[i][2]]*1000;lvl[i]=was===3?4:was+1;G.buildAvailable=false;G.buildSpot=-1;if(lvl[i]===4){log(`🏨 ${q.n} construiu a 4ª casa em ${S[i][1]} e as 4 casas foram automaticamente substituídas por um HOTEL.`);G.toast=`🏨 As 4 casas de ${S[i][1]} foram substituídas por 1 HOTEL!`;}else{log(`🏗️ ${q.n} construiu a ${lvl[i]}ª casa em ${S[i][1]}`);G.toast=`🏠 ${S[i][1]} agora tem ${lvl[i]} casa(s).`;}commit()}
+function freeBuy(){const q=P[G.cur],l=S.map((s,i)=>i).filter(i=>(S[i][0]=='p'||S[i][0]=='c')&&own[i]>=0&&own[i]!=G.cur&&lvl[i]==0&&q.m>=S[i][3]*1000);lm=1;const o=$('#ov');o.style.display='flex';
+o.innerHTML=`<div class="card"><h2 style="background:#c58a00">⭐ Compra Livre</h2><div>${l.length?l.map(i=>`<button onclick="fb(${i})">${S[i][1]} (${P[own[i]].n}) ${f(S[i][3]*1000)}</button>`).join('<br>'):'Nenhuma propriedade disponível.'}</div><div><button class="g" onclick="closeL()">Fechar</button></div></div>`}
+function closeL(){lm=0;$('#ov').style.display='none'}
+function fb(i){const q=P[G.cur],pr=S[i][3]*1000,o=P[own[i]];q.m-=pr;o.m+=pr;own[i]=G.cur;q.cl--;deck.push(C.findIndex(x=>x[3]=='cl'));log(`⭐ ${q.n} usou Compra Livre e levou ${S[i][1]} de ${o.n}`);closeL();commit()}
+function icon(s){const t=s[0],n=s[1];if(t=='c')return n.includes('Ferro')?'🚆':n.includes('Viação')?'🚌':n.includes('Aéreo')?'🚁':n.includes('Aviação')?'✈️':n.includes('Naveg')?'🚢':'🚕';return{k:'❓',s:'🏁',j:'🚔',f:'🅿️',g:'👮',t:'💸',p:''}[t]}
+function botTick(){if(!local||G.win||!P[G.cur].b||bb||moving()||busy)return;bb=1;setTimeout(()=>{bb=0;if(!G.win&&P[G.cur].b&&!moving())botAct()},G.card!=null?2200:1000)}
+function botAct(){const q=P[G.cur];if(G.card!=null)return cardOk();if(G.ph=='crent')return rollC();if(G.ph=='roll'){if(q.jail){if(q.hc)return useHc();if(q.m>=600000)return bail();return waitJail()}return roll()}
+if(G.ph=='buy'){const pr=S[q.pos][3]*1000;if(q.m-pr>=150000)return buy();G.ph='act';return commit()}if(canB(q.pos))return bld(q.pos);endT()}
+function pos(i){return i<=10?[10,10-i]:i<=20?[20-i,0]:i<=30?[0,i-20]:[i-30,10]}
+function render(){if(!G)return;A();if(G.rid!=seenRid){seenRid=G.rid;rollT=Date.now()}animPos();drawBoard();drawSide();drawOv();botTick()}
+function animPos(){P.forEach((q,k)=>{if(disp[k]==null)disp[k]=q.pos;if(disp[k]!=q.pos&&!anim[k]){if((q.pos-disp[k]+40)%40>12){disp[k]=q.pos;return}
+anim[k]=setInterval(()=>{disp[k]=(disp[k]+1)%40;if(disp[k]==P[k].pos){clearInterval(anim[k]);anim[k]=0;render()}else drawBoard()},170)}})}
+function drawBoard(){const q=P[G.cur],mv=moving(),M=me();let h='';
+S.forEach((s,i)=>{const[r,cl]=pos(i),o=own[i];const bar=s[0]=='p'?`<div class="b" style="background:${GC[s[2]]}"></div>`:'';
+const nm=`<span class="ic">${icon(s)}</span>`+(s[0]=='k'?'Sorte ou Revés':s[1]),pr=(s[0]=='p'||s[0]=='c')?f(s[3]*1000):s[0]=='t'?f(s[2]*1000):'';
+const bl=s[0]=='p'&&lvl[i]?(lvl[i]===4?'🏨':'🏠'.repeat(lvl[i])):'';
+const tk=P.map((x,k)=>x.out||disp[k]!=i?'':`<i class="${k==M?'mi':''}" style="background:${x.c}"></i>`).join('');
+h+=`<div class="c t_${s[0]} sd${i<10?0:i<20?1:i<30?2:3} ${!mv&&q.pos==i&&G.rid?'pulse':''}" style="grid-row:${r+1};grid-column:${cl+1};${o>=0?'box-shadow:inset 0 0 0 3px '+P[o].c:''}">${bar}<div class="in"><span>${nm}</span><b>${pr}</b><span>${bl}</span><div class="tk">${tk}</div></div></div>`});
+let bt='';if(human()&&!mv&&G.card==null&&!G.debt){if(G.ph=='roll'){if(q.jail){bt+=`<button onclick="bail()" ${q.m<100000?'disabled':''}>🔓 Pagar ${f(100000)} e sair</button><button class="g" onclick="waitJail()">⏳ Esperar (${q.jail} rod.)</button>`;if(q.hc)bt+=`<button onclick="useHc()">🗝️ Usar Habeas Corpus</button>`}else bt+=`<button onclick="roll()">🎲 Jogar dados</button>`}
+if(G.ph=='crent')bt+=`<button onclick="rollC()">🎲 Rolar dados para pagar (× ${f(S[q.pos][6]*1000)})</button>`;
+if(G.ph=='buy')bt+=`<button onclick="buy()" ${q.m<S[q.pos][3]*1000?'disabled':''}>Comprar ${S[q.pos][1]} (${f(S[q.pos][3]*1000)})</button>`;
+if(['buy','act','end'].includes(G.ph))bt+=`<button class="g" onclick="endT()">${G.ph=='buy'?'Não comprar':'Encerrar turno'}</button>`;
+if(G.ph==='act'&&G.buildAvailable&&G.buildSpot===q.pos&&S[q.pos][0]=='p'&&own[q.pos]===G.cur){if(canB(q.pos))bt+=`<button onclick="bld(${q.pos})">🏗️ ${lvl[q.pos]===3?'Construir 4ª casa e virar HOTEL':'Construir casa'} (${f(HC[S[q.pos][2]]*1000)})</button>`;else bt+=`<div class="buildhint">🏗️ ${buildHint(q.pos)}</div>`}if(q.cl)bt+=`<button class="g" onclick="freeBuy()">⭐ Compra Livre (${q.cl})</button>`}
+else bt=mv?'<i>movendo…</i>':`<i>Vez de ${q.n}…</i>`;
+const sk=Date.now()-rollT<900?'shake':'',d=G.dice;
+h+=`<div id="mid"><div class="ttl">BANCO IMOBILIÁRIO</div><div><b style="color:${q.c}">● ${q.n}</b>${q.jail?' 🚔 preso':''}</div><div id="dc" class="dc ${sk}">${d[0]?F[d[0]-1]+' '+F[d[1]-1]:'🎲 🎲'}</div><div>${bt}</div>${G.toast?`<div class="toast">${G.toast}</div>`:''}<div id="log">${G.logs.map((x,i)=>'<div style="opacity:'+(1-i*.17)+'">'+x+'</div>').join('')}</div></div>`;$('#board').innerHTML=h}
+function drawSide(){const M=me(),w=P[M];let h='';
+if(w){
+ const props=own.map((o,i)=>o==M?i:-1).filter(i=>i>=0),homes=props.filter(i=>S[i][0]=='p'),companies=props.filter(i=>S[i][0]=='c');
+ const entries=(G.ledger||[]).filter(x=>x.player===w.n).slice(0,8);
+ const totalIn=(G.ledger||[]).filter(x=>x.player===w.n&&x.amount>0).reduce((a,x)=>a+x.amount,0);
+ const totalOut=(G.ledger||[]).filter(x=>x.player===w.n&&x.amount<0).reduce((a,x)=>a-x.amount,0);
+ h+=`<div class="pl wal"><div>💼 <b>Minha carteira</b> — <b style="color:${w.c}">${w.n}</b></div><div class="big mny" data-k="${M}">${f(w.m)}</div>
+ <div class="finrow"><span>🟢 Total recebido</span><b class="gain">${f(totalIn)}</b></div><div class="finrow"><span>🔴 Total gasto</span><b class="loss">${f(totalOut)}</b></div>
+ ${w.hc?'🗝️ Habeas Corpus ':''}${w.cl?'⭐ Compra Livre ':''}</div>
+ <div class="finbox"><h3>📈 Aluguel</h3><div class="subprop">O aluguel aumenta conforme você constrói casas e hotéis. O valor aplicado depende do nível de construção de cada imóvel.</div></div>
+ <div class="finbox"><h3>🏠 Residências (${homes.length})</h3>${homes.length?homes.map(i=>`<div class="finrow"><span>${S[i][1]}<br><span class="subprop">${lvl[i]===4?'🏨 Hotel (substitui as 4 casas)':lvl[i]?`🏠 ${lvl[i]} de 4 casas`:'Sem construção'}</span></span><b>${f(S[i][3]*1000)}</b></div>`).join(''):'<i>Nenhuma residência</i>'}<div class="subprop">Regra: só é possível construir quando você para na sua própria residência. Não precisa possuir o grupo completo da mesma cor: basta ter dinheiro para construir. Ao construir a 4ª casa nesta residência, as 4 casas são automaticamente substituídas por 1 hotel, sem uma construção extra.</div></div>
+ <div class="finbox"><h3>🏢 Companhias (${companies.length})</h3>${companies.length?companies.map(i=>`<div class="finrow"><span>${S[i][1]}</span><b>${f(S[i][3]*1000)}</b></div>`).join(''):'<i>Nenhuma companhia</i>'}</div>
+ <div class="finbox"><h3>📊 Movimentações recentes</h3>${entries.length?entries.map(x=>`<div class="finrow"><span>${x.desc}</span><b class="${x.amount>0?'gain':'loss'}">${x.amount>0?'+':'−'}${f(Math.abs(x.amount))}</b></div>`).join(''):'<i>Nenhuma movimentação ainda</i>'}</div>`;
+}
+h+=P.map((x,k)=>k==M?'':`<div class="pl ${k==G.cur?'on':''}" style="${x.out?'opacity:.4':''}"><b style="color:${x.c}">●</b> <b>${x.n}</b> — ${f(x.m)} ${x.out?'(faliu)':x.jail?'🚔 preso':''}${k==G.cur?' ← jogando':''}</div>`).join('');
+const s=$('#side');s.innerHTML=h;s.querySelectorAll('.mny').forEach(e=>{const k=+e.dataset.k,to=P[k].m,from=shown[k]??to;shown[k]=to;if(from==to)return;e.classList.add(to>from?'up':'dn');const t0=performance.now();(function st(t){const p=Math.min(1,(t-t0)/800);e.textContent=f(Math.round(from+(to-from)*p));if(p<1)requestAnimationFrame(st)})(t0);setTimeout(()=>{e.textContent=f(to)},900)})}
+function drawOv(){const o=$('#ov');if(G.win){ck='w';o.style.display='flex';o.innerHTML=`<div class="card"><h2 style="background:#1f9d55">🏆 Vencedor!</h2><div class="big">${G.win}</div><div><button onclick="location.reload()">Sair</button></div></div>`;return}
+if(G.debt){const d=G.debt,q=P[d.debtor],to=P[d.creditor],owned=own.map((o,i)=>o===d.debtor?i:-1).filter(i=>i>=0);o.style.display='flex';o.innerHTML=`<div class="card"><h2 style="background:#d93025">⚠️ Aluguel não pago</h2><div><b>${q.n}</b> precisa pagar <b>${f(d.amount)}</b> para <b>${to.n}</b>.</div><div>Saldo atual: <b>${f(q.m)}</b></div><div><b>Escolha como resolver:</b><br>${owned.map(i=>`<div style="margin:5px"><b>${S[i][1]}</b><br><button onclick="debtTrade(${i})">🤝 Entregar ao credor</button> <button class="g" onclick="debtSell(${i})">🏦 Vender ao banco (${f(S[i][5]*1000+(lvl[i]&&S[i][0]=='p'?lvl[i]*HC[S[i][2]]*500:0))})</button></div>`).join('')||'Nenhuma propriedade disponível.'}</div><div>Venda propriedades até conseguir pagar. Se não houver mais bens, será declarado falido.</div></div>`;return}
+if(G.card!=null&&!moving()){const key=G.card+'/'+G.rid;if(ck!=key){ck=key;const cd=C[G.card],t=cd[0],col=t=='S'?'#1f9d55':t=='R'?'#d93025':'#c58a00',lb=t=='S'?'🍀 SORTE':t=='R'?'⚠️ REVÉS':'⭐ CARTA ESPECIAL',amt=cd[4]?f(cd[4]*1000):'',vb=t=='S'?(cd[3]=='ra'?P[G.cur].n+' recebe '+amt+' de cada jogador':P[G.cur].n+' ganha '+amt):t=='R'&&cd[3]=='rep'?P[G.cur].n+' perde '+f(own.reduce((n,o,i)=>o==G.cur&&S[i][0]=='p'?n+(lvl[i]===4?100000:lvl[i]*25000):n,0)):t=='R'&&cd[4]?P[G.cur].n+' perde '+amt:'';
+o.style.display='flex';o.innerHTML=`<div class="card"><h2 style="background:${col}">${lb}</h2><div style="font-size:13px">Carta de ${P[G.cur].n}</div><div class="big">${cd[1]}</div><div>${cd[2]}</div><div class="big" style="color:${col}">${vb}</div><div>${human()?'<button onclick="cardOk()">OK</button>':'<i>Aguardando '+P[G.cur].n+'…</i>'}</div></div>`}}
+else if(G.card==null){ck=null;if(!lm)o.style.display='none'}}
+initSupabase();
+</script></body></html>
