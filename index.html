@@ -43,6 +43,7 @@ button{font:inherit;padding:6px 10px;border:1px solid var(--bd);background:var(-
 .tk i{width:2.4cqw;height:2.4cqw;box-shadow:inset -1px -2px 3px #0006,inset 1px 1px 2px #fff9,0 2px 3px #0007}
 #mid{background:repeating-linear-gradient(45deg,#e4f4e8 0 14px,#d6edd9 14px 28px);box-shadow:inset 0 0 20px #1f6b4344}
 .ttl{background:linear-gradient(#e53935,#b71c1c);border:3px solid #ffd54f;font-size:3.8cqw}
+.mid-head{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%}.leave-game{flex:none;margin:0;padding:5px 8px;background:#fff;color:#245137;border:1px solid #b9c9bb;border-radius:7px;font-size:max(9px,1.1cqw);font-weight:800;white-space:nowrap}.leave-game:hover{background:#f2f8f3}
 .c{font-size:max(6.5px,1.25cqw)}.c b{font-size:max(6px,1.2cqw)}.ic{font-size:max(12px,2.4cqw)}#mid{font-size:max(12px,1.9cqw)}#log{font-size:max(12px,1.6cqw);line-height:1.35}.toast{font-size:max(12px,1.8cqw)}#setup select{padding:5px}
 .buildhint{background:#fff3cd;color:#664d03;border:1px solid #ffdf7e;border-radius:6px;padding:6px;margin:3px;font-size:12px}.finbox{background:var(--sf);border:2px solid var(--bd);border-radius:8px;padding:8px;margin-top:6px}
 .finbox h3{margin:2px 0 6px;font-size:14px}.finrow{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid var(--bd);padding:3px 0;font-size:12px}.google-btn{width:100%;background:#fff;color:#333;border:1px solid #c8c8c8;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:650}.google-btn:hover{background:#f7f7f7}.google-mark{font-size:20px;font-weight:900;line-height:1;color:#4285f4;text-shadow:1px 0 #34a853,-1px 1px #fbbc05}
@@ -120,7 +121,7 @@ const C=[['S','Restituição de imposto','Você recebeu a restituição do seu I
 ['R','Conta de luz','Pague a conta de energia elétrica atrasada.','p',50],['R','Conta de água','Pague a taxa de água e esgoto.','p',50],['R','Multa de trânsito','Você ultrapassou o limite de velocidade.','p',50],['R','Estacionamento proibido','Seu carro foi guinchado.','p',50],['R','Doação','Você fez uma doação para caridade.','p',50],['R','Jantar de negócios','Você pagou a conta de todos os sócios.','p',50],['R','Multa ambiental','Irregularidade em um terreno.','p',75],['R','Conserto do carro','Seu veículo quebrou na estrada.','p',100],['R','Despesas médicas','Tratamento médico ou dentário.','p',100],['R','Taxa escolar','Mensalidade ou material escolar.','p',100],['R','Prejuízo na bolsa','Suas ações caíram.','p',100],['R','Assalto','Você foi assaltado ao sair do banco.','p',150],['R','Imposto predial','Impostos municipais sobre suas propriedades.','p',200],['R','Reforma da casa','Reparos nos seus imóveis: $ 25.000 por casa e $ 100.000 por hotel.','rep',0],
 ['E','Vá para a prisão','Vá direto para a prisão sem passar pelo início e sem receber $ 200.000.','jail',0],['E','Habeas Corpus','Guarde esta carta para sair da prisão sem pagar fiança.','hc',0],['E','Compra Livre','Compre qualquer propriedade sem construções de outro jogador pelo valor do tabuleiro, mesmo que ele não queira vender.','cl',0],['E','Jogue novamente','Você ganhou uma jogada extra nos dados neste turno.','again',0]];
 const COL=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00acc1'];
-let local=0,bb=0,supabaseClient=null,authSession=null,uid=null,roomId=null,roomChannel=null,dbRevision=0,saveErrorShown=0,G=null,code,isHost=0,joins=[],disp=[],anim={},seenRid=-1,rollT=0,shown={},busy=0,lm=0,ck=null,sq=Promise.resolve(),P,own,lvl,deck;
+let local=0,bb=0,botTimer=null,supabaseClient=null,authSession=null,uid=null,roomId=null,roomChannel=null,dbRevision=0,saveErrorShown=0,G=null,code,isHost=0,joins=[],disp=[],anim={},seenRid=-1,rollT=0,shown={},busy=0,lm=0,ck=null,sq=Promise.resolve(),P,own,lvl,deck;
 let activeRoomsCache=[],dashboardRequest=0,autoResumeDoneFor=null;
 const LOCAL_SAVE_KEY='banco_imobiliario_local_game_v1';
 const F='⚀⚁⚂⚃⚄⚅',A=()=>{P=G.P;own=G.own;lvl=G.lvl;deck=G.deck},me=()=>P.findIndex(x=>x.u==uid),human=()=>!G.win&&G.cur==me(),mine=()=>!G.win&&(G.cur==me()||(local&&P[G.cur].b)),moving=()=>Object.values(anim).some(Boolean);
@@ -430,7 +431,27 @@ o.innerHTML=`<div class="card"><h2 style="background:#c58a00">⭐ Compra Livre</
 function closeL(){lm=0;$('#ov').style.display='none'}
 function fb(i){const q=P[G.cur],pr=S[i][3]*1000,o=P[own[i]];q.m-=pr;o.m+=pr;own[i]=G.cur;q.cl--;deck.push(C.findIndex(x=>x[3]=='cl'));log(`⭐ ${q.n} usou Compra Livre e levou ${S[i][1]} de ${o.n}`);closeL();commit()}
 function icon(s){const t=s[0],n=s[1];if(t=='c')return n.includes('Ferro')?'🚆':n.includes('Viação')?'🚌':n.includes('Aéreo')?'🚁':n.includes('Aviação')?'✈️':n.includes('Naveg')?'🚢':'🚕';return{k:'❓',s:'🏁',j:'🚔',f:'🅿️',g:'👮',t:'💸',p:''}[t]}
-function botTick(){if(!local||G.win||!P[G.cur].b||bb||moving()||busy)return;bb=1;setTimeout(()=>{bb=0;if(!G.win&&P[G.cur].b&&!moving())botAct()},G.card!=null?2200:1000)}
+async function leaveMatch(){
+ if(!G)return;
+ const isLocal=!!local;
+ const message=isLocal
+  ?'Voltar ao painel e guardar esta partida neste navegador? Você poderá continuar depois.'
+  :'Voltar ao painel sem encerrar a partida? Ela continuará salva no Supabase e poderá ser retomada. Se for sua vez, os outros jogadores precisarão aguardar você voltar.';
+ if(!confirm(message))return;
+ // Aguarda qualquer salvamento online já enfileirado antes de sair da tela.
+ if(isLocal){save();}
+ else {try{await sq;}catch(e){console.warn('Aguardando salvamento da partida:',e);}}
+ if(botTimer){clearTimeout(botTimer);botTimer=null;}bb=0;
+ Object.keys(anim).forEach(k=>{if(anim[k])clearInterval(anim[k]);anim[k]=0;});
+ if(roomChannel&&supabaseClient){try{await supabaseClient.removeChannel(roomChannel);}catch(e){console.warn('Não foi possível fechar o canal em tempo real:',e);}roomChannel=null;}
+ G=null;P=own=lvl=deck=undefined;disp=[];seenRid=-1;busy=0;lm=0;ck=null;
+ roomId=null;code=null;isHost=0;joins=[];local=0;
+ $('#ov').style.display='none';$('#game').style.display='none';$('#setup').style.display='block';$('#lo').style.display='block';$('#lb').style.display='none';$('#lb').innerHTML='';
+ renderLocalResume();
+ if(uid)await loadAccountDashboard(false);else renderAccountDashboard();
+ authMessage(isLocal?'Você saiu da partida de teste. O progresso foi salvo neste navegador.':'Você voltou ao painel. A partida online continua salva e não foi encerrada.',true);
+}
+function botTick(){if(!local||!G||G.win||!P?.[G.cur]?.b||bb||moving()||busy)return;bb=1;botTimer=setTimeout(()=>{botTimer=null;bb=0;if(G&&local&&!G.win&&P?.[G.cur]?.b&&!moving())botAct()},G.card!=null?2200:1000)}
 function botAct(){const q=P[G.cur];if(G.debt)return botDebtAct();if(G.card!=null)return cardOk();if(G.ph=='crent')return rollC();if(G.ph=='roll'){if(q.jail){if(q.hc)return useHc();if(q.m>=600000)return bail();return waitJail()}return roll()}
 if(G.ph=='buy'){const pr=S[q.pos][3]*1000;if(q.m-pr>=150000)return buy();G.ph='act';return commit()}if(canB(q.pos))return bld(q.pos);endT()}
 function pos(i){return i<=10?[10,10-i]:i<=20?[20-i,0]:i<=30?[0,i-20]:[i-30,10]}
@@ -450,7 +471,7 @@ if(['buy','act','end'].includes(G.ph))bt+=`<button class="g" onclick="endT()">${
 if(G.ph==='act'&&G.buildAvailable&&G.buildSpot===q.pos&&S[q.pos][0]=='p'&&own[q.pos]===G.cur){if(canB(q.pos))bt+=`<button onclick="bld(${q.pos})">🏗️ ${lvl[q.pos]===3?'Construir 4ª casa e virar HOTEL':'Construir casa'} (${f(HC[S[q.pos][2]]*1000)})</button>`;else bt+=`<div class="buildhint">🏗️ ${buildHint(q.pos)}</div>`}if(q.cl)bt+=`<button class="g" onclick="freeBuy()">⭐ Compra Livre (${q.cl})</button>`}
 else bt=mv?'<i>movendo…</i>':`<i>Vez de ${q.n}…</i>`;
 const sk=Date.now()-rollT<900?'shake':'',d=G.dice;
-h+=`<div id="mid"><div class="ttl">BANCO IMOBILIÁRIO</div><div><b style="color:${q.c}">● ${q.n}</b>${q.jail?' 🚔 preso':''}</div><div id="dc" class="dc ${sk}">${d[0]?F[d[0]-1]+' '+F[d[1]-1]:'🎲 🎲'}</div><div>${bt}</div>${G.toast?`<div class="toast">${G.toast}</div>`:''}<div id="log">${G.logs.map((x,i)=>'<div style="opacity:'+(1-i*.17)+'">'+x+'</div>').join('')}</div></div>`;$('#board').innerHTML=h}
+h+=`<div id="mid"><div class="mid-head"><div class="ttl">BANCO IMOBILIÁRIO</div><button class="leave-game" onclick="leaveMatch()" title="Voltar ao painel sem encerrar a partida">↩ Voltar ao painel</button></div><div><b style="color:${q.c}">● ${q.n}</b>${q.jail?' 🚔 preso':''}</div><div id="dc" class="dc ${sk}">${d[0]?F[d[0]-1]+' '+F[d[1]-1]:'🎲 🎲'}</div><div>${bt}</div>${G.toast?`<div class="toast">${G.toast}</div>`:''}<div id="log">${G.logs.map((x,i)=>'<div style="opacity:'+(1-i*.17)+'">'+x+'</div>').join('')}</div></div>`;$('#board').innerHTML=h}
 function drawSide(){const M=me(),w=P[M];let h='';
 if(w){
  const props=own.map((o,i)=>o==M?i:-1).filter(i=>i>=0),homes=props.filter(i=>S[i][0]=='p'),companies=props.filter(i=>S[i][0]=='c');
