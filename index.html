@@ -61,7 +61,7 @@ button{font:inherit;padding:6px 10px;border:1px solid var(--bd);background:var(-
 .debt-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.debt-actions button{margin:0;font-size:12px}
 .debt-wait{margin:14px 16px;padding:16px;border:1px solid #92713c;background:#342d1c;border-radius:11px;text-align:center;line-height:1.5}
 .debt-help{padding:0 16px 15px!important;font-size:11px;opacity:.8;line-height:1.5}
-@media(max-width:560px){.debt-property{align-items:stretch;flex-direction:column}.debt-actions{justify-content:stretch}.debt-actions button{flex:1}}
+@media(max-width:560px){.history-audit{grid-template-columns:1fr}.history-audit .audit-ok,.history-audit .audit-warn,.history-audit .audit-muted{grid-column:auto}.history-extra{padding-left:12px}.history-money-grid{grid-template-columns:1fr}.history-assets{grid-template-columns:1fr}.history-item-expanded>summary{gap:8px}.history-result span{white-space:normal} .debt-property{align-items:stretch;flex-direction:column}.debt-actions{justify-content:stretch}.debt-actions button{flex:1}}
 
 /* Tela inicial e painel da conta */
 :root{--bg:#101713;--fg:#edf4ee;--sf:#1b2620;--bd:#35483d;--ac:#238653}
@@ -70,6 +70,8 @@ body{min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#214b35 0%,tr
 #setup.landing-shell{max-width:1240px;width:100%;margin:0 auto 44px;padding:0 22px;background:transparent;border:0;border-radius:0}
 .landing-shell{max-width:1240px;margin:0 auto 44px;padding:0 22px}.landing-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:186px;padding:28px 36px;border:1px solid #45624d;border-radius:24px;background:linear-gradient(110deg,#1c3c2a 0%,#1c3024 54%,#3b3020 100%);box-shadow:0 18px 55px #0004}.eyebrow,.section-kicker{font-size:10px;letter-spacing:.18em;font-weight:850;color:#e8c574}.landing-hero h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.04em}.landing-hero p{margin:0;color:#c4d3c8;font-size:14px}.hero-art{position:relative;font-size:94px;opacity:.95;filter:drop-shadow(0 12px 10px #0005);padding-right:42px}.hero-art span{position:absolute;font-size:34px;right:0;bottom:0;transform:rotate(-12deg)}
 .connection-status{margin:12px 2px;color:#b5c6b9;font-size:12px}.landing-grid{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(460px,1.35fr);gap:18px;align-items:start}.landing-left{display:flex;flex-direction:column;gap:16px}.finbox,.play-card,.dashboard-card,.lobby-card{margin:0;padding:22px;border:1px solid #34483b;border-radius:20px;background:linear-gradient(160deg,#1b2821,#151e19);box-shadow:0 12px 36px #0003}.auth-card h2,.play-card h2,.dashboard-card h2{font-size:23px;letter-spacing:-.03em;margin:7px 0 10px;color:#f4f7f3}.auth-state{font-size:12px;line-height:1.5;color:#aebfb2;margin-bottom:12px}.field-label{display:block;font-size:11px;font-weight:750;color:#bdcbbf;margin:9px 0 5px}.auth-card input,.room-entry input{width:100%;height:42px;padding:0 12px;border:1px solid #405348;border-radius:10px;background:#0f1813;color:#f5f7f4;font:inherit;outline:none}.auth-card input:focus,.room-entry input:focus{border-color:#d3ad59;box-shadow:0 0 0 3px #d3ad5922}.auth-actions{display:flex;gap:8px;margin:12px 0 9px}.auth-actions button{flex:1}.google-btn{height:43px;border-radius:10px;margin:3px 0 0;background:#fff;color:#242424;border:0;box-shadow:0 3px 12px #0002}.google-mark{font-size:19px}.text-button{display:block;margin:9px auto 0;background:transparent;border:0;color:#d9bd7b;font-size:12px}.auth-message{min-height:16px;margin-top:8px;font-size:12px}.logged-actions{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #3b5945;border-radius:12px;background:#102019}.signed-in-mark{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:#1e8a51;color:white;font-weight:900}.logged-actions div:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px}.logged-actions span{font-size:11px;color:#a9b9ae}.play-card h2{margin-bottom:14px}.play-option{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:13px 0;border-top:1px solid #314237}.option-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#293b2e;font-size:19px}.option-copy{display:flex;flex-direction:column;gap:4px}.option-copy b{font-size:13px}.option-copy span{color:#9eafa3;font-size:11px;line-height:1.4}.bot-select{grid-column:2;display:flex;gap:8px;align-items:center;color:#aebdb2;font-size:11px}.bot-select select{padding:5px 8px;border:1px solid #43594b;background:#101a14;color:#eef4ee;border-radius:8px}.play-option>button{grid-column:3;grid-row:1 / span 2}.online-option{grid-template-columns:40px minmax(0,1fr) auto}.room-entry{grid-column:2 / 4;display:flex;gap:8px;margin-top:4px}.room-entry button{white-space:nowrap}.play-card button,.auth-card button,.lobby-card button,.dashboard-card button{border-radius:9px;padding:9px 13px;font-weight:700}.play-card button:not(.g),.auth-card button:not(.g){background:linear-gradient(135deg,#258a54,#176b40);border:1px solid #3aa46a}.play-card button.g,.auth-card button.g{background:#202d25;color:#e3eae5;border-color:#405449}.dashboard-card{padding:24px}.dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.dashboard-card h2{font-size:26px;margin:5px 0 4px}.dashboard-head p{margin:0;color:#a6b7ab;font-size:12px;overflow-wrap:anywhere}.icon-button{width:38px;height:38px;background:#26372c;color:#e9d08d;border:1px solid #51644f;font-size:22px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0 22px}.stat-tile{padding:13px;border:1px solid #34483b;border-radius:13px;background:linear-gradient(145deg,#202f25,#18221b)}.stat-tile span{display:block;color:#9fb0a4;font-size:10px}.stat-tile b{display:block;color:#f2d38b;font-size:24px;margin-top:4px}.dashboard-section{margin-top:19px}.section-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}.section-title h3{margin:0;font-size:14px}.live-pill{font-size:9px;font-weight:800;letter-spacing:.08em;color:#83d7a0;background:#183a29;border:1px solid #285b3b;padding:5px 8px;border-radius:30px}.history-note{font-size:10px;color:#a4b2a8}.dashboard-list{display:flex;flex-direction:column;gap:8px;max-height:440px;overflow:auto;padding-right:3px}.local-resume{margin:0 0 12px;padding:11px;border:1px solid #8b713d;border-radius:12px;background:#322b1b;color:#f1d99e;font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.local-resume button{flex:none}.empty-state{padding:17px;border:1px dashed #425849;border-radius:12px;color:#97a99c;font-size:12px;text-align:center;line-height:1.5}.history-item,.active-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #35483b;border-radius:12px;background:#111b15}.history-emblem{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:#303522;font-size:18px}.history-main{flex:1;min-width:0}.history-main b{display:block;font-size:12px}.history-main span{display:block;margin-top:4px;color:#9bac9f;font-size:10px}.history-result{text-align:right;white-space:nowrap}.history-result b{display:block;font-size:12px}.history-result span{font-size:10px;color:#9eafa4}.win-text{color:#e9c66f}.loss-text{color:#aab6ad}.active-item button{flex:none}.active-status{font-size:10px;color:#8ed7a4}.privacy-note{margin-top:21px;padding-top:14px;border-top:1px solid #34483b;color:#9cad9f;font-size:10px;line-height:1.5}
+.history-item-expanded{display:block;padding:0;overflow:hidden}.history-item-expanded>summary{display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer;list-style:none}.history-item-expanded>summary::-webkit-details-marker{display:none}.history-item-expanded>summary:after{content:'⌄';color:#d9bd7b;font-size:18px;margin-left:3px}.history-item-expanded[open]>summary:after{content:'⌃'}.history-extra{padding:0 14px 14px 60px}.history-money-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:3px 0 12px}.history-money-grid>div{padding:9px;border:1px solid #34483b;border-radius:10px;background:#17231b;min-width:0}.history-money-grid small{display:block;color:#9eafa3;font-size:9px;line-height:1.35}.history-money-grid b{display:block;margin-top:5px;color:#f2d38b;font-size:12px;overflow-wrap:anywhere}.history-assets-title{font-size:11px;font-weight:800;margin-bottom:6px}.history-assets{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.history-assets li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;background:#17231b;border:1px solid #314438;border-radius:8px;font-size:10px}.history-assets li span{min-width:0;overflow-wrap:anywhere}.history-assets li small{color:#d6c18a;white-space:nowrap;font-size:9px}.history-disclaimer{display:block;margin-top:9px;color:#96a79b;font-size:9px;line-height:1.45}.history-audit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 13px}.history-audit>div{display:flex;justify-content:space-between;gap:8px;padding:8px 9px;border:1px solid #34483b;border-radius:8px;background:#17231b;font-size:10px}.history-audit>div span{color:#a8b8ac}.history-audit>div b{white-space:nowrap}.history-audit .audit-ok{grid-column:1/-1;color:#8fe0a5;border-color:#35694a}.history-audit .audit-warn{grid-column:1/-1;color:#ffd28a;border-color:#806338}.history-audit .audit-muted{grid-column:1/-1;color:#a6b5aa;border-color:#43544a}
+
 
 .room-invite-panel{display:flex;align-items:center;gap:18px;margin:14px 0;padding:15px;border:1px solid #516b55;border-radius:15px;background:linear-gradient(135deg,#1d3325,#17231b)}
 .room-qr-frame{width:174px;height:174px;flex:none;display:grid;place-items:center;padding:8px;border-radius:12px;background:#fff;box-shadow:0 8px 22px #0004}
@@ -192,7 +194,55 @@ function renderAccountDashboard(activeRows=[],historyRows=[],errors={}){
  else activeEl.innerHTML=activeRows.map(r=>`<div class="active-item"><div class="history-emblem">${r.status==='playing'?'🎲':'⏳'}</div><div class="history-main"><b>Sala ${esc(r.room_code)}</b><span class="active-status">${r.status==='playing'?'Partida em andamento':'Aguardando jogadores'} · Atualizada ${dateLabel(r.updated_at)}</span></div><button onclick="resumeRoom('${esc(r.room_id)}')">Continuar</button></div>`).join('');
  if(errors.history)historyEl.innerHTML='<div class="empty-state">O histórico ainda não está disponível. Execute a atualização SQL de histórico e retomada no Supabase.</div>';
  else if(!historyRows.length)historyEl.innerHTML='<div class="empty-state">Suas partidas concluídas aparecerão aqui, com vitórias, saldo final e propriedades.</div>';
- else historyEl.innerHTML=historyRows.map(h=>{const won=!!h.did_win;const assets=Array.isArray(h.property_squares)?h.property_squares.length:0;const outcome=h.abandoned?'Abandonou a partida':h.bankrupt?'Faliu':won?'Vitória':'Partida concluída';return `<div class="history-item"><div class="history-emblem">${won?'🏆':h.abandoned?'🚪':'🎲'}</div><div class="history-main"><b>Sala ${esc(h.room_code||'—')} · ${outcome}</b><span>${dateLabel(h.finished_at)} · ${assets} ${assets===1?'propriedade':'propriedades'}${h.bankrupt?' · Faliu':''}</span></div><div class="history-result"><b class="${won?'win-text':'loss-text'}">${won?'Venceu':h.abandoned?'Abandonou':'Participou'}</b><span>${f(Number(h.money_at_end)||0)}</span></div></div>`}).join('');
+ else historyEl.innerHTML=historyRows.map(h=>{
+  const won=!!h.did_win, abandoned=!!h.abandoned, bankrupt=!!h.bankrupt;
+  // property_assets is the authoritative record: each row contains square_index + building_level.
+  // property_squares is retained as a fallback for older records created before construction tracking.
+  const squares=Array.isArray(h.property_squares)?h.property_squares:[];
+  const rawAssets=Array.isArray(h.property_assets)?h.property_assets:[];
+  const sourceAssets=rawAssets.length?rawAssets:squares.map(index=>({square_index:index,building_level:0}));
+  const assets=sourceAssets.map(item=>{
+   if(item&&typeof item==='object')return {square_index:Number(item.square_index),building_level:Number(item.building_level)||0};
+   return {square_index:Number(item),building_level:0};
+  }).filter(item=>Number.isInteger(item.square_index)&&item.square_index>=0&&item.square_index<S.length)
+    .sort((a,b)=>a.square_index-b.square_index);
+  const houses=assets.reduce((sum,item)=>{const level=Math.max(0,Math.min(4,item.building_level));return sum+(level>0&&level<4?level:0)},0);
+  const hotels=assets.filter(item=>item.building_level===4).length;
+  const resultLabel=abandoned?'Abandonou':bankrupt?'Faliu':won?'Vitória':'Participou';
+  const cashValue=h.money_at_end===null||h.money_at_end===undefined||h.money_at_end===''?null:Number(h.money_at_end);
+  const cashLabel=cashValue===null||!Number.isFinite(cashValue)?'Não registrado':f(cashValue);
+  const startingValue=h.starting_money===null||h.starting_money===undefined||h.starting_money===''?null:Number(h.starting_money);
+  const receivedValue=Number(h.total_received)||0;
+  const spentValue=Number(h.total_spent)||0;
+  const financialKnown=startingValue!==null&&Number.isFinite(startingValue);
+  const financialStatus=h.financial_reconciled===true?'Conferido':financialKnown?'Divergência no extrato':'Extrato não disponível nesta partida antiga';
+  const financialStatusClass=h.financial_reconciled===true?'audit-ok':financialKnown?'audit-warn':'audit-muted';
+  const txRows=(Array.isArray(h.transactions)?h.transactions:[]).slice(0,12).map(tx=>{
+   const amount=Number(tx.amount)||0;
+   return `<li><span>${esc(tx.desc||'Movimentação')}</span><small class="${amount>=0?'gain':'loss'}">${amount>=0?'+':'−'}${f(Math.abs(amount))}</small></li>`;
+  }).join('');
+  // This is the original purchase/build cost represented by owned squares, not a resale quote.
+  const landInvestment=assets.reduce((sum,item)=>sum+(Number(S[item.square_index]?.[3])||0)*1000,0);
+  const constructionInvestment=assets.reduce((sum,item)=>{
+   const sq=S[item.square_index],level=Math.max(0,Math.min(4,item.building_level));
+   return sum+(sq?.[0]==='p'?(Number(HC[sq[2]])||0)*1000*level:0);
+  },0);
+  const propertyInvestment=landInvestment+constructionInvestment;
+  const netWorth=cashValue!==null&&Number.isFinite(cashValue)?cashValue+propertyInvestment:null;
+  const houseText=houses?`${houses} ${houses===1?'casa':'casas'}`:'';
+  const hotelText=hotels?`${hotels} ${hotels===1?'hotel':'hotéis'}`:'';
+  const summary=[dateLabel(h.finished_at),`${assets.length} ${assets.length===1?'propriedade':'propriedades'}`];
+  if(houseText)summary.push(houseText);
+  if(hotelText)summary.push(hotelText);
+  const assetList=assets.length?assets.map(item=>{
+   const sq=S[item.square_index],level=item.building_level;
+   const status=sq?.[0]==='c'?'Companhia':level===4?'Hotel':level>0?`${level} ${level===1?'casa':'casas'}`:'Sem construção';
+   return `<li><span>${esc(sq?.[1]||`Casa ${item.square_index}`)}</span><small>${status}</small></li>`;
+  }).join(''):'<li><span>Nenhuma propriedade registrada</span></li>';
+  const investedLabel=f(propertyInvestment);
+  const netWorthLabel=netWorth===null?'Não disponível':f(netWorth);
+  return `<details class="history-item history-item-expanded"><summary><div class="history-emblem">${won?'🏆':abandoned?'🚪':bankrupt?'💸':'🎲'}</div><div class="history-main"><b>Sala ${esc(h.room_code||'—')}</b><span>${summary.join(' · ')}${bankrupt?' · Faliu':''}</span></div><div class="history-result"><b class="${won?'win-text':'loss-text'}">${resultLabel}</b><span>Dinheiro em caixa: ${cashLabel}</span></div></summary><div class="history-extra"><div class="history-money-grid"><div><small>Dinheiro em caixa</small><b>${cashLabel}</b></div><div><small>Valor investido nos imóveis*</small><b>${investedLabel}</b></div><div><small>Patrimônio estimado*</small><b>${netWorthLabel}</b></div></div><div class="history-audit"><div><span>Saldo inicial</span><b>${financialKnown?f(startingValue):'Não registrado'}</b></div><div><span>Total recebido registrado</span><b class="gain">${f(receivedValue)}</b></div><div><span>Total gasto registrado</span><b class="loss">${f(spentValue)}</b></div><div><span>Saldo calculado pelo extrato</span><b>${h.ledger_balance===null||h.ledger_balance===undefined?'Não disponível':f(Number(h.ledger_balance))}</b></div><div class="${financialStatusClass}">${financialStatus==='Conferido'?'✓':'⚠'} ${financialStatus}</div></div><div class="history-assets-title">Propriedades ao encerrar a partida (${assets.length})</div><ul class="history-assets">${assetList}</ul>${txRows?`<div class="history-assets-title" style="margin-top:12px">Movimentações recentes</div><ul class="history-assets">${txRows}</ul>`:''}<small class="history-disclaimer">*O patrimônio estimado soma dinheiro em caixa, preço de compra das propriedades e custo das construções. O extrato registra cada recebimento e pagamento individual. Quando aparece “Conferido”, saldo inicial + total recebido − total gasto corresponde ao dinheiro final.</small></div></details>`
+ }).join('');
 }
 async function loadAccountDashboard(autoResume=false){
  if(!supabaseClient||!uid){renderAccountDashboard();return}
@@ -201,7 +251,7 @@ async function loadAccountDashboard(autoResume=false){
  $('#historyList').innerHTML='<div class="empty-state">Carregando seu histórico…</div>';
  const [activeResult,historyResult]=await Promise.all([
   supabaseClient.rpc('get_my_active_rooms'),
-  supabaseClient.from('player_match_history').select('room_id,room_code,display_name,winner_name,money_at_end,did_win,bankrupt,abandoned,property_squares,finished_at').eq('user_id',currentUid).order('finished_at',{ascending:false}).limit(15)
+  supabaseClient.from('player_match_history').select('room_id,room_code,display_name,winner_name,money_at_end,did_win,bankrupt,abandoned,property_squares,property_assets,starting_money,total_received,total_spent,financial_reconciled,ledger_balance,transactions,finished_at').eq('user_id',currentUid).order('finished_at',{ascending:false}).limit(15)
  ]);
  if(request!==dashboardRequest||uid!==currentUid)return;
  const activeRows=activeResult.data||[],historyRows=historyResult.data||[];
@@ -293,7 +343,7 @@ async function enter(n,id){
  code=room.room_code;isHost=room.host_id===uid;dbRevision=Number(room.revision)||0;
  await refreshLobby();
  if(room.status==='playing'&&room.state){G=room.state;G.rev=dbRevision;A();$('#setup').style.display='none';$('#game').style.display='flex';render()}
- if(room.status==='finished'){showFinished(room.winner_name||'Partida encerrada');return}
+ if(room.status==='finished'){if(G?.win)G.persisted=true;showFinished(room.winner_name||'Partida encerrada');return}
  if(roomChannel)await supabaseClient.removeChannel(roomChannel);
  roomChannel=supabaseClient.channel('room-'+roomId)
   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'rooms',filter:'id=eq.'+roomId},payload=>handleRoomUpdate(payload.new))
@@ -307,7 +357,7 @@ async function refreshLobby(){
 }
 function handleRoomUpdate(room){
  if(!room)return;
- if(room.status==='finished'){showFinished(room.winner_name||'Partida encerrada');return}
+ if(room.status==='finished'){if(G?.win)G.persisted=true;showFinished(room.winner_name||'Partida encerrada');return}
  const rev=Number(room.revision)||0;
  if(room.status==='playing'&&room.state&&rev>dbRevision){dbRevision=rev;G=room.state;G.rev=rev;A();$('#setup').style.display='none';$('#game').style.display='flex';render()}
 }
@@ -324,38 +374,113 @@ function startLocal(){local=1;uid='me';const js=[{u:'me',n:$('#nm').value||'Voc�
 function startG(js){
  if(!local&&!isHost)return alert('Somente quem criou a sala pode iniciar a partida.');
  js=js||joins.slice(0,6);if(js.length<2)return alert('É preciso ter pelo menos 2 jogadores.');
- G={status:'play',rev:0,rid:0,P:js.map((j,i)=>({u:j.u,n:esc(j.n),b:j.b||0,c:COL[i],pos:0,m:2558000,jail:0,sk:0,hc:0,cl:0,out:0})),own:Array(40).fill(-1),lvl:Array(40).fill(0),cur:0,ph:'roll',dice:[0,0],ex:0,card:null,win:'',toast:'',deck:shuf(C.map((_,i)=>i)),ledger:[],moneyBase:js.map(()=>2558000),debt:null,buildAvailable:false,buildSpot:-1,logs:['Jogo iniciado! Cada um começa com '+f(2558000)+'.']};A();commit();$('#setup').style.display='none';$('#game').style.display='flex'
+ G={status:'play',rev:0,rid:0,P:js.map((j,i)=>({u:j.u,n:esc(j.n),b:j.b||0,c:COL[i],pos:0,m:2558000,jail:0,sk:0,hc:0,cl:0,out:0})),own:Array(40).fill(-1),lvl:Array(40).fill(0),cur:0,ph:'roll',dice:[0,0],ex:0,card:null,win:'',toast:'',deck:shuf(C.map((_,i)=>i)),ledger:[],moneyStart:js.map(()=>2558000),moneyBase:js.map(()=>2558000),debt:null,persisted:false,finishingSave:false,persistError:'',buildAvailable:false,buildSpot:-1,logs:['Jogo iniciado! Cada um começa com '+f(2558000)+'.']};A();commit();$('#setup').style.display='none';$('#game').style.display='flex'
 }
 function log(t){G.logs.unshift(t);G.logs.length=Math.min(G.logs.length,5)}
-function save(){
- G.rev=(G.rev||0)+1;
- if(local){try{if(G.win)localStorage.removeItem(LOCAL_SAVE_KEY);else localStorage.setItem(LOCAL_SAVE_KEY,JSON.stringify({state:G,savedAt:Date.now()}));}catch(e){console.warn('Não foi possível salvar a partida de teste neste navegador:',e)}renderLocalResume();return;}
- if(!supabaseClient||!roomId)return;
- const snapshot=JSON.parse(JSON.stringify(G));
- sq=sq.then(async()=>{
-  const {data,error}=await supabaseClient.rpc('save_game_snapshot',{p_room_id:roomId,p_state:snapshot,p_expected_revision:dbRevision});
-  if(error)throw error;dbRevision=Math.max(dbRevision,Number(data)||dbRevision+1);saveErrorShown=0;
- }).catch(async e=>{
-  console.error('Falha ao salvar partida:',e);
-  if(!saveErrorShown){saveErrorShown=1;alert('Não foi possível salvar esta jogada no banco de dados. Verifique a conexão e atualize a página somente depois de confirmar se a partida foi sincronizada. Detalhe: '+(e.message||e));}
- });
+function moneyChange(player,amount,description){
+ const delta=Math.trunc(Number(amount)||0);if(!player||!delta)return;
+ const before=Number(player.m)||0;player.m=before+delta;
+ if(!G)return;
+ G.ledger=Array.isArray(G.ledger)?G.ledger:[];
+ G.ledger.unshift({player:player.n,playerKey:player.u,amount:delta,desc:String(description|| (delta>0?'Recebimento':'Pagamento')).slice(0,120),recordedAt:new Date().toISOString()});
+ const index=Array.isArray(G.P)?G.P.indexOf(player):-1;
+ if(index>=0){
+  if(!Array.isArray(G.moneyBase)||G.moneyBase.length!==G.P.length)G.moneyBase=G.P.map(x=>x.m);
+  G.moneyBase[index]=player.m;
+ }
 }
-function commit(){if(G&&G.P){G.ledger=G.ledger||[];G.moneyBase=G.moneyBase||G.P.map(x=>x.m);G.P.forEach((x,i)=>{const d=x.m-(G.moneyBase[i]??x.m);if(d){G.ledger.unshift({player:x.n,playerKey:x.u,amount:d,desc:d>0?'Recebeu dinheiro':'Pagou dinheiro'});G.ledger.length=Math.min(G.ledger.length,40)}G.moneyBase[i]=x.m})}save();render()}
+function save(){
+ if(!G)return Promise.resolve(true);
+ G.rev=(G.rev||0)+1;
+ if(local){
+  try{
+   if(G.win)localStorage.removeItem(LOCAL_SAVE_KEY);
+   else localStorage.setItem(LOCAL_SAVE_KEY,JSON.stringify({state:G,savedAt:Date.now()}));
+  }catch(e){console.warn('Não foi possível salvar a partida de teste neste navegador:',e)}
+  renderLocalResume();
+  return Promise.resolve(true);
+ }
+ if(!supabaseClient||!roomId){
+  console.warn('Não há conexão online ativa para salvar o snapshot.');
+  return Promise.resolve(false);
+ }
+ const snapshot=JSON.parse(JSON.stringify(G));
+ const task=sq.then(async()=>{
+  const expectedRevision=dbRevision;
+  const {data,error}=await supabaseClient.rpc('save_game_snapshot',{p_room_id:roomId,p_state:snapshot,p_expected_revision:expectedRevision});
+  if(error)throw error;
+  dbRevision=Math.max(dbRevision,Number(data)||dbRevision+1);
+  saveErrorShown=0;
+  if(snapshot.win&&G&&G.win===snapshot.win){G.persisted=true;G.finishingSave=false;G.persistError='';}
+  return true;
+ });
+ // A fila sempre volta a ficar resolvida para que um erro isolado não bloqueie
+ // as tentativas seguintes; o resultado booleano informa cada chamada.
+ sq=task.then(()=>true,async e=>{
+  console.error('Falha ao salvar partida:',e);
+  if(snapshot.win&&G&&G.win===snapshot.win){
+   // Se a resposta da RPC se perdeu depois do commit, confirma pelo estado da sala.
+   try{
+    const {data:room}=await supabaseClient.from('rooms').select('status,winner_name,revision').eq('id',roomId).maybeSingle();
+    if(room?.status==='finished'&&room.winner_name===snapshot.win){
+     dbRevision=Math.max(dbRevision,Number(room.revision)||dbRevision);
+     G.persisted=true;G.finishingSave=false;G.persistError='';
+     return true;
+    }
+   }catch(confirmError){console.warn('Não foi possível confirmar o encerramento no banco:',confirmError)}
+   G.persisted=false;G.finishingSave=false;G.persistError=e.message||String(e);
+  }
+  if(!saveErrorShown){
+   saveErrorShown=1;
+   alert('Não foi possível salvar esta jogada no banco de dados. Verifique a conexão antes de continuar. Detalhe: '+(e.message||e));
+  }
+  return false;
+ });
+ return sq;
+}
+function commit(){
+ if(G&&G.P){
+  G.ledger=Array.isArray(G.ledger)?G.ledger:[];
+  if(!Array.isArray(G.moneyBase)||G.moneyBase.length!==G.P.length)G.moneyBase=G.P.map(x=>x.m);
+  // Partidas iniciadas nesta versão guardam o saldo inicial. Nas partidas antigas,
+  // o início fica desconhecido para não inventar uma conferência retroativa.
+  if(!Array.isArray(G.moneyStart))G.moneyStart=G.P.map(()=>null);
+  G.P.forEach((x,i)=>{
+   const previous=Number(G.moneyBase[i]);
+   const current=Number(x.m);
+   const delta=current-(Number.isFinite(previous)?previous:current);
+   if(delta){
+    const relatedLog=(G.logs||[]).find(line=>String(line).includes(x.n));
+    G.ledger.unshift({
+     player:x.n,
+     playerKey:x.u,
+     amount:delta,
+     desc:relatedLog?String(relatedLog).slice(0,120):'Ajuste de saldo não classificado',
+     recordedAt:new Date().toISOString()
+    });
+   }
+   G.moneyBase[i]=current;
+  });
+ }
+ const pending=save();
+ render();
+ return pending;
+}
 function liq(q,amt){
  const k=P.indexOf(q);
  // Primeiro vende as construções pelo valor de liquidação e depois os imóveis.
  for(let i=0;i<40&&q.m<amt;i++)if(own[i]===k){
-  while(lvl[i]>0&&q.m<amt){lvl[i]--;q.m+=HC[S[i][2]]*500;}
+  while(lvl[i]>0&&q.m<amt){lvl[i]--;moneyChange(q,HC[S[i][2]]*500,'Venda de construção em '+S[i][1]+' ao banco');}
  }
  for(let i=0;i<40&&q.m<amt;i++)if(own[i]===k){
-  own[i]=-1;q.m+=(Number(S[i][5])||0)*1000;
+  own[i]=-1;moneyChange(q,(Number(S[i][5])||0)*1000,'Venda de '+S[i][1]+' ao banco para pagar dívida');
   log(q.n+' vendeu '+S[i][1]+' ao banco para pagar dívidas. A propriedade ficou sem dono.');
  }
 }
 function eliminatePlayer(q,creditor=null,reason='não conseguiu pagar a dívida'){
  const k=P.indexOf(q);if(k<0||q.out)return;
- if(creditor&&q.m>0)creditor.m+=q.m;
- q.m=0;q.out=1;
+ if(q.m>0){const remainder=q.m;if(creditor){moneyChange(creditor,remainder,'Recebeu saldo restante de '+q.n+' após falência');moneyChange(q,-remainder,'Saldo restante entregue ao credor após falência');}else{moneyChange(q,-remainder,'Saldo restante perdido na falência');}}
+ q.out=1;
  own.forEach((owner,i)=>{if(owner===k){own[i]=-1;lvl[i]=0;}});
  if(G.debt&&G.debt.debtor===k)G.debt=null;
  if(G.cur===k){G.ph='end';G.buildAvailable=false;G.buildSpot=-1;}
@@ -364,12 +489,12 @@ function eliminatePlayer(q,creditor=null,reason='não conseguiu pagar a dívida'
 function pay(q,amt,to){
  if(q.out)return false;
  if(q.m<amt)liq(q,amt);
- if(q.m>=amt){q.m-=amt;if(to)to.m+=amt;return true;}
+ if(q.m>=amt){moneyChange(q,-amt,to?'Pagamento a '+to.n:'Pagamento ao banco');if(to)moneyChange(to,amt,'Recebido de '+q.n);return true;}
  eliminatePlayer(q,to,'o saldo e a venda dos imóveis não foram suficientes');
  return false;
 }
 function rentPay(q,amt,to,reason){
- if(q.m>=amt){q.m-=amt;to.m+=amt;log(`💸 ${q.n} pagou ${f(amt)} de aluguel para ${to.n} (${reason})`);return true}
+ if(q.m>=amt){moneyChange(q,-amt,'Aluguel pago a '+to.n+' ('+reason+')');moneyChange(to,amt,'Aluguel recebido de '+q.n+' ('+reason+')');log(`💸 ${q.n} pagou ${f(amt)} de aluguel para ${to.n} (${reason})`);return true}
  G.debt={debtor:P.indexOf(q),creditor:P.indexOf(to),amount:amt,reason};G.ph='debt';
  log(`⚠️ ${q.n} não tem dinheiro suficiente para pagar ${f(amt)} de aluguel`);return false
 }
@@ -382,7 +507,7 @@ function debtSell(i){
  const d=G.debt;if(!d||!mine()||d.debtor!==G.cur)return;const q=P[d.debtor];if(own[i]!==d.debtor)return;
  const value=debtSaleValue(i);
  if(S[i][0]==='p'&&lvl[i])lvl[i]=0;
- own[i]=-1;q.m+=value;
+ own[i]=-1;moneyChange(q,value,'Venda de '+S[i][1]+' ao banco para quitar aluguel');
  log(q.b?`🤖 ${q.n} decidiu vender ${S[i][1]} ao banco por ${f(value)}. A propriedade ficou sem dono.`:`🏦 ${q.n} vendeu ${S[i][1]} ao banco por ${f(value)}. A propriedade ficou sem dono.`);
  debtCheck()
 }
@@ -394,7 +519,7 @@ function debtTrade(i){
 }
 function debtCheck(){
  const d=G.debt;if(!d||!mine()||d.debtor!==G.cur)return;const q=P[d.debtor],to=P[d.creditor];
- if(q.m>=d.amount){q.m-=d.amount;to.m+=d.amount;log(`✅ ${q.n} pagou ${f(d.amount)} de aluguel para ${to.n}`);G.debt=null;G.ph='end';endT();return}
+ if(q.m>=d.amount){moneyChange(q,-d.amount,'Aluguel pago a '+to.n);moneyChange(to,d.amount,'Aluguel recebido de '+q.n);log(`✅ ${q.n} pagou ${f(d.amount)} de aluguel para ${to.n}`);G.debt=null;G.ph='end';endT();return}
  const assets=own.some(o=>o===d.debtor);
  if(!assets){
   eliminatePlayer(q,to,'não restaram propriedades para negociar e o saldo não cobre o aluguel');
@@ -423,17 +548,17 @@ function roll(){if(!mine()||G.ph!='roll'||busy||P[G.cur].jail)return;spin(doRoll
 function doRoll(){const q=P[G.cur];G.dice=[r6(),r6()];G.rid++;G.toast='';G.ex=0;log(`🎲 ${q.n} tirou ${G.dice[0]} e ${G.dice[1]}`);if(!q.out)move(G.dice[0]+G.dice[1]);if(G.ph=='end'&&!G.debt)endT();else commit()}
 function rollC(){if(!mine()||G.ph!='crent'||busy)return;spin(doC)}
 function doC(){const q=P[G.cur],s=S[q.pos],o=P[own[q.pos]];G.dice=[r6(),r6()];G.rid++;const t=G.dice[0]+G.dice[1],rent=t*s[6]*1000;rentPay(q,rent,o,s[1]);G.toast=`💸 ${q.n} rolou ${t} × ${f(s[6]*1000)} = ${f(rent)} para ${o.n}`;if(G.ph!='debt'&&G.ph!='end'){G.ph='end';endT()}else commit()}
-function move(t){const q=P[G.cur],n=q.pos+t;if(n>=40){q.m+=200000;log('💰 '+q.n+' passou pelo início e recebeu '+f(200000))}q.pos=n%40;land(q)}
+function move(t){const q=P[G.cur],n=q.pos+t;if(n>=40){moneyChange(q,200000,'Salário por passar pelo INÍCIO');log('💰 '+q.n+' passou pelo início e recebeu '+f(200000))}q.pos=n%40;land(q)}
 function land(q){const i=q.pos,s=S[i];log(q.n+' parou em '+s[1]);G.ph='act';G.buildAvailable=(s[0]=='p'&&own[i]===G.cur);G.buildSpot=G.buildAvailable?i:-1;
 if(s[0]=='p'||s[0]=='c'){if(own[i]<0)G.ph='buy';else if(own[i]!=G.cur&&s[0]=='c')G.ph='crent';else if(own[i]!=G.cur){const o=P[own[i]],rent=s[4][lvl[i]===4?5:lvl[i]]*1000;rentPay(q,rent,o,s[1]);G.toast=`💸 ${q.n} deve ${f(rent)} de aluguel a ${o.n}`;if(G.ph!='debt')G.ph='end'}}
 else if(s[0]=='t'){pay(q,s[2]*1000);log(q.n+' pagou '+f(s[2]*1000));G.toast='💸 '+q.n+' pagou '+f(s[2]*1000)+' de imposto';G.ph='end'}else if(s[0]=='g')jail(q);else if(s[0]=='f'){q.sk=1;log('🅿️ '+q.n+' fica 1 rodada sem jogar');G.toast='🅿️ '+q.n+' parou na Parada Livre e fica 1 rodada sem jogar'}else if(s[0]=='k'){G.card=deck.shift();G.ph='card'}if(q.out)G.ph='end'}
 function jail(q){q.pos=10;q.jail=2;G.ex=0;G.ph='end';log('🚔 '+q.n+' foi para a prisão!')}
 function cardOk(){if(!mine()||G.card==null)return;const ci=G.card,q=P[G.cur],cd=C[ci],v=cd[4]*1000;G.card=null;let keep=0;log(`${q.n} tirou ${cd[0]=='S'?'SORTE':cd[0]=='R'?'REVÉS':'carta especial'}: ${cd[1]}`);G.ph='act';
-switch(cd[3]){case'r':q.m+=v;break;case'p':pay(q,v);break;case'ra':P.forEach(o=>{if(o!=q&&!o.out)pay(o,v,q)});break;case'st':q.pos=0;q.m+=v;break;
+switch(cd[3]){case'r':moneyChange(q,v,'Carta de Sorte: '+cd[1]);break;case'p':pay(q,v);break;case'ra':P.forEach(o=>{if(o!=q&&!o.out)pay(o,v,q)});break;case'st':q.pos=0;moneyChange(q,v,'Carta de Sorte: salário por avançar até o INÍCIO');break;
 case'rep':{let n=0;own.forEach((o,i)=>{if(o==G.cur&&S[i][0]=='p')n+=lvl[i]==4?100000:lvl[i]*25000});pay(q,n);log('Reforma: '+f(n));break}
 case'jail':jail(q);break;case'hc':q.hc++;keep=1;break;case'cl':q.cl++;keep=1;break;case'again':if(!G.xu)G.ex=1;break}
 if(!keep)deck.push(ci);if(q.out)G.ph='end';if(G.ph=='act'&&!G.ex)G.ph='end';if(G.ph=='end')endT();else commit()}
-function buy(){if(!mine())return;const q=P[G.cur],i=q.pos,pr=S[i][3]*1000;if(q.m>=pr){q.m-=pr;own[i]=G.cur;log(`🏷️ ${q.n} comprou ${S[i][1]} por ${f(pr)}`)}G.ph='act';endT()}
+function buy(){if(!mine())return;const q=P[G.cur],i=q.pos,pr=S[i][3]*1000;if(q.m>=pr){moneyChange(q,-pr,'Compra de '+S[i][1]);own[i]=G.cur;log(`🏷️ ${q.n} comprou ${S[i][1]} por ${f(pr)}`)}G.ph='act';endT()}
 function endT(){
  // Somente quem está jogando (ou o bot local da vez) pode concluir o turno.
  if(!mine()||!G||!Array.isArray(P)||!P.length)return;
@@ -445,8 +570,19 @@ function endT(){
  if(G.ex&&!q.jail&&!q.out){G.ex=0;G.xu=1;G.ph='roll';log(q.n+' joga novamente!');return commit();}
  G.ex=0;G.xu=0;
  const active=P.map((player,index)=>({player,index})).filter(x=>!x.player.out);
- if(active.length===0){G.win='Sem vencedor';G.ph='finished';log('A partida terminou sem jogadores ativos.');return commit();}
- if(active.length===1){G.win=active[0].player.n;G.ph='finished';log('🏆 '+G.win+' venceu! Todos os outros jogadores faliram.');return commit();}
+ if(active.length===0||active.length===1){
+  G.win=active.length===1?active[0].player.n:'Sem vencedor';
+  G.ph='finished';G.persisted=!!local;G.finishingSave=!local;G.persistError='';
+  log(active.length===1?'🏆 '+G.win+' venceu! Todos os outros jogadores faliram.':'A partida terminou sem jogadores ativos.');
+  const finalSave=commit();
+  if(!local)finalSave.then(ok=>{
+   if(!G||G.win===null)return;
+   G.finishingSave=false;G.persisted=!!ok;
+   if(!ok&&!G.persistError)G.persistError='Não foi possível confirmar o salvamento do resultado.';
+   render();
+  });
+  return;
+ }
  // Pula eliminados e jogadores que ainda devem cumprir uma rodada de suspensão.
  // O limite impede um loop infinito caso o estado tenha sido salvo com turnos inconsistentes.
  let candidate=(currentIndex+1)%P.length;
@@ -470,11 +606,11 @@ function waitJail(){if(!mine())return;const q=P[G.cur];q.jail--;log('⏳ '+q.n+'
 function useHc(){const q=P[G.cur];q.hc--;q.jail=0;deck.push(C.findIndex(x=>x[3]=='hc'));log(q.n+' usou Habeas Corpus!');commit()}
 function canB(i){const s=S[i];if(!G.buildAvailable||G.buildSpot!==i||G.ph!=='act'||P[G.cur].pos!==i||s[0]!='p'||own[i]!==G.cur)return 0;return lvl[i]<4&&P[G.cur].m>=HC[s[2]]*1000}
 function buildHint(i){const s=S[i];if(s[0]!='p'||own[i]!==G.cur)return '';if(lvl[i]>=4)return 'Esta residência já tem um HOTEL, que substituiu as 4 casas.';if(P[G.cur].m<HC[s[2]]*1000)return 'Saldo insuficiente para construir.';return lvl[i]===3?'Você tem 3 casas: construir a 4ª transforma automaticamente esta residência em um HOTEL.':'Você pode construir uma casa nesta residência.'}
-function bld(i){if(!mine()||!canB(i))return;const q=P[G.cur],was=lvl[i];q.m-=HC[S[i][2]]*1000;lvl[i]=was===3?4:was+1;G.buildAvailable=false;G.buildSpot=-1;if(lvl[i]===4){log(`🏨 ${q.n} construiu a 4ª casa em ${S[i][1]} e as 4 casas foram automaticamente substituídas por um HOTEL.`);G.toast=`🏨 As 4 casas de ${S[i][1]} foram substituídas por 1 HOTEL!`;}else{log(`🏗️ ${q.n} construiu a ${lvl[i]}ª casa em ${S[i][1]}`);G.toast=`🏠 ${S[i][1]} agora tem ${lvl[i]} casa(s).`;}commit()}
+function bld(i){if(!mine()||!canB(i))return;const q=P[G.cur],was=lvl[i],newLevel=was===3?4:was+1;moneyChange(q,-HC[S[i][2]]*1000,newLevel===4?'Construção de hotel em '+S[i][1]:'Construção de casa em '+S[i][1]);lvl[i]=newLevel;G.buildAvailable=false;G.buildSpot=-1;if(lvl[i]===4){log(`🏨 ${q.n} construiu a 4ª casa em ${S[i][1]} e as 4 casas foram automaticamente substituídas por um HOTEL.`);G.toast=`🏨 As 4 casas de ${S[i][1]} foram substituídas por 1 HOTEL!`;}else{log(`🏗️ ${q.n} construiu a ${lvl[i]}ª casa em ${S[i][1]}`);G.toast=`🏠 ${S[i][1]} agora tem ${lvl[i]} casa(s).`;}commit()}
 function freeBuy(){const q=P[G.cur],l=S.map((s,i)=>i).filter(i=>(S[i][0]=='p'||S[i][0]=='c')&&own[i]>=0&&own[i]!=G.cur&&lvl[i]==0&&q.m>=S[i][3]*1000);lm=1;const o=$('#ov');o.style.display='flex';
 o.innerHTML=`<div class="card"><h2 style="background:#c58a00">⭐ Compra Livre</h2><div>${l.length?l.map(i=>`<button onclick="fb(${i})">${S[i][1]} (${P[own[i]].n}) ${f(S[i][3]*1000)}</button>`).join('<br>'):'Nenhuma propriedade disponível.'}</div><div><button class="g" onclick="closeL()">Fechar</button></div></div>`}
 function closeL(){lm=0;$('#ov').style.display='none'}
-function fb(i){const q=P[G.cur],pr=S[i][3]*1000,o=P[own[i]];q.m-=pr;o.m+=pr;own[i]=G.cur;q.cl--;deck.push(C.findIndex(x=>x[3]=='cl'));log(`⭐ ${q.n} usou Compra Livre e levou ${S[i][1]} de ${o.n}`);closeL();commit()}
+function fb(i){const q=P[G.cur],pr=S[i][3]*1000,o=P[own[i]];moneyChange(q,-pr,'Compra Livre: aquisição de '+S[i][1]);moneyChange(o,pr,'Recebimento por venda de '+S[i][1]+' via Compra Livre');own[i]=G.cur;q.cl--;deck.push(C.findIndex(x=>x[3]=='cl'));log(`⭐ ${q.n} usou Compra Livre e levou ${S[i][1]} de ${o.n}`);closeL();commit()}
 function icon(s){const t=s[0],n=s[1];if(t=='c')return n.includes('Ferro')?'🚆':n.includes('Viação')?'🚌':n.includes('Aéreo')?'🚁':n.includes('Aviação')?'✈️':n.includes('Naveg')?'🚢':'🚕';return{k:'❓',s:'🏁',j:'🚔',f:'🅿️',g:'👮',t:'💸',p:''}[t]}
 async function leaveMatch(){
  if(!G)return;
@@ -485,7 +621,7 @@ async function leaveMatch(){
  if(!confirm(message))return;
  // Aguarda qualquer salvamento online já enfileirado antes de sair da tela.
  if(isLocal){save();}
- else {try{await sq;}catch(e){console.warn('Aguardando salvamento da partida:',e);}}
+ else {const saved=await sq;if(saved===false)return alert('A última alteração ainda não foi salva no banco. Verifique a conexão e tente sair novamente.');}
  if(botTimer){clearTimeout(botTimer);botTimer=null;}bb=0;
  Object.keys(anim).forEach(k=>{if(anim[k])clearInterval(anim[k]);anim[k]=0;});
  if(roomChannel&&supabaseClient){try{await supabaseClient.removeChannel(roomChannel);}catch(e){console.warn('Não foi possível fechar o canal em tempo real:',e);}roomChannel=null;}
@@ -516,7 +652,7 @@ async function abandonMatch(){
   renderLocalResume();authMessage('Você abandonou a partida de teste. O progresso local foi descartado.',true);return;
  }
  try{
-  await sq;
+  const lastSave=await sq;if(lastSave===false)throw new Error('A última alteração ainda não foi sincronizada. Tente novamente quando a conexão voltar.');
   const {data,error}=await supabaseClient.rpc('abandon_match',{p_room_id:roomId});
   if(error)throw error;
   if(roomChannel){await supabaseClient.removeChannel(roomChannel);roomChannel=null;}
@@ -557,9 +693,9 @@ h+=`<div id="mid"><div class="mid-head"><div class="ttl">BANCO IMOBILIÁRIO</div
 function drawSide(){const M=me(),w=P[M];let h='';
 if(w){
  const props=own.map((o,i)=>o==M?i:-1).filter(i=>i>=0),homes=props.filter(i=>S[i][0]=='p'),companies=props.filter(i=>S[i][0]=='c');
- const entries=(G.ledger||[]).filter(x=>x.player===w.n).slice(0,8);
- const totalIn=(G.ledger||[]).filter(x=>x.player===w.n&&x.amount>0).reduce((a,x)=>a+x.amount,0);
- const totalOut=(G.ledger||[]).filter(x=>x.player===w.n&&x.amount<0).reduce((a,x)=>a-x.amount,0);
+ const entries=(G.ledger||[]).filter(x=>x.playerKey===w.u).slice(0,8);
+ const totalIn=(G.ledger||[]).filter(x=>x.playerKey===w.u&&x.amount>0).reduce((a,x)=>a+x.amount,0);
+ const totalOut=(G.ledger||[]).filter(x=>x.playerKey===w.u&&x.amount<0).reduce((a,x)=>a-x.amount,0);
  h+=`<div class="pl wal"><div>💼 <b>Minha carteira</b> — <b style="color:${w.c}">${w.n}</b></div><div class="big mny" data-k="${M}">${f(w.m)}</div>
  <div class="finrow"><span>🟢 Total recebido</span><b class="gain">${f(totalIn)}</b></div><div class="finrow"><span>🔴 Total gasto</span><b class="loss">${f(totalOut)}</b></div>
  ${w.hc?'🗝️ Habeas Corpus ':''}${w.cl?'⭐ Compra Livre ':''}</div>
@@ -570,7 +706,20 @@ if(w){
 }
 h+=P.map((x,k)=>k==M?'':`<div class="pl ${k==G.cur?'on':''}" style="${x.out?'opacity:.4':''}"><b style="color:${x.c}">●</b> <b>${x.n}</b> — ${f(x.m)} ${x.out?'(faliu)':x.jail?'🚔 preso':''}${k==G.cur?' ← jogando':''}</div>`).join('');
 const s=$('#side');s.innerHTML=h;s.querySelectorAll('.mny').forEach(e=>{const k=+e.dataset.k,to=P[k].m,from=shown[k]??to;shown[k]=to;if(from==to)return;e.classList.add(to>from?'up':'dn');const t0=performance.now();(function st(t){const p=Math.min(1,(t-t0)/800);e.textContent=f(Math.round(from+(to-from)*p));if(p<1)requestAnimationFrame(st)})(t0);setTimeout(()=>{e.textContent=f(to)},900)})}
-function drawOv(){const o=$('#ov');if(G.win){ck='w';o.style.display='flex';o.innerHTML=`<div class="card"><h2 style="background:#1f9d55">🏆 Vencedor!</h2><div class="big">${G.win}</div><div><button onclick="location.reload()">Sair</button></div></div>`;return}
+async function retryFinalSave(){
+ if(!G?.win||local)return;
+ G.finishingSave=true;G.persisted=false;G.persistError='';render();
+ const ok=await commit();
+ if(G?.win){G.finishingSave=false;G.persisted=!!ok;if(!ok&&!G.persistError)G.persistError='O banco ainda não confirmou o encerramento.';render();}
+}
+function drawOv(){const o=$('#ov');if(G.win){ck='w';o.style.display='flex';
+ if(!local&&!G.persisted){
+  const status=G.finishingSave?'Salvando o resultado e o extrato financeiro no Supabase…':'Não foi possível confirmar o salvamento do resultado.';
+  const action=G.finishingSave?'<button disabled>Salvando…</button>':'<button onclick="retryFinalSave()">Tentar salvar novamente</button>';
+  o.innerHTML=`<div class="card"><h2 style="background:#a97924">⏳ Finalizando partida</h2><div class="big">${esc(G.win)}</div><div>${esc(status)}</div>${G.persistError?`<small style="color:#d93025">${esc(G.persistError)}</small>`:''}<div>${action}</div></div>`;
+  return;
+ }
+ o.innerHTML=`<div class="card"><h2 style="background:#1f9d55">🏆 Vencedor!</h2><div class="big">${esc(G.win)}</div><div>Saldo, propriedades, construções e extrato financeiro foram arquivados no histórico.</div><div><button onclick="location.reload()">Voltar ao início</button></div></div>`;return}
 if(G.debt){
  const d=G.debt,q=P[d.debtor],to=P[d.creditor],owned=own.map((owner,i)=>owner===d.debtor?i:-1).filter(i=>i>=0);
  const isDebtor=!q.b&&d.debtor===me(),isBot=!!q.b;
@@ -587,7 +736,7 @@ else if(G.card==null){ck=null;if(!lm)o.style.display='none'}}
 // As jogadas são gravadas no Supabase a cada commit. Estes eventos fazem uma
 // tentativa extra de salvar quando a aba vai para segundo plano ou é fechada.
 let lastLifecycleSave=0;
-function saveBeforeLeaving(){if(!G||local||!roomId||G.win)return;const now=Date.now();if(now-lastLifecycleSave<1200)return;lastLifecycleSave=now;save();}
+function saveBeforeLeaving(){if(!G||local||!roomId||G.win)return;const now=Date.now();if(now-lastLifecycleSave<1200)return;lastLifecycleSave=now;save().catch?.(e=>console.warn('Salvamento ao sair:',e));}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveBeforeLeaving()});
 window.addEventListener('pagehide',saveBeforeLeaving);
 renderLocalResume();
